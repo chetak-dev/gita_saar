@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register · Gita Saar</title>
+  <meta name="description" content="Register for Gita Saar, a free 18-day online Bhagavad Gita course in Odia by ISKCON Brahmapur.">
+  <meta name="theme-color" content="#070d24">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://chetak-dev.github.io/gita_saar/register.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gita Saar · ISKCON Brahmapur">
+  <meta property="og:title" content="Register for Gita Saar · Free online Bhagavad Gita course">
+  <meta property="og:description" content="One chapter a day for 18 days, explained simply in Odia by ISKCON Brahmapur. Starts January 2027. Register for free.">
+  <meta property="og:url" content="https://chetak-dev.github.io/gita_saar/register.html">
+  <meta property="og:image" content="https://chetak-dev.github.io/gita_saar/assets/img/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gita Saar by ISKCON Brahmapur: free 18-day online Bhagavad Gita course in Odia">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Mukta:wght@400;500;600;700&amp;family=Noto+Sans+Oriya:wght@400;500;600;700&amp;family=Noto+Serif+Oriya:wght@500;600;700&amp;family=Tiro+Devanagari+Hindi&amp;family=Tiro+Devanagari+Sanskrit&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="page-register" data-title-key="reg.meta.title">
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="grad-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff3cf"/>
+        <stop offset="0.55" stop-color="#ebc66b"/>
+        <stop offset="1" stop-color="#c38f2c"/>
+      </linearGradient>
+      <linearGradient id="grad-saffron" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffc27a"/>
+        <stop offset="1" stop-color="#e06f0b"/>
+      </linearGradient>
+      <symbol id="icon-lotus" viewBox="0 0 64 40">
+        <path fill="url(#grad-saffron)" d="M32 34C20 36 9 31 3 21C13 20 25 26 32 34ZM32 34C44 36 55 31 61 21C51 20 39 26 32 34Z"/>
+        <path fill="url(#grad-gold)" d="M32 34C22 31 16 22 17 11C25 15 30 23 32 34ZM32 34C42 31 48 22 47 11C39 15 34 23 32 34Z"/>
+        <path fill="url(#grad-gold)" d="M32 3C38 11 39 22 32 34C25 22 26 11 32 3Z"/>
+        <path fill="none" stroke="#ebc66b" stroke-width="1.4" stroke-linecap="round" d="M14 38Q32 41 50 38"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="assets/img/iskcon-brahmapur-mark.svg" alt="" width="40" height="40">
+      <span class="brand-text" data-i18n="brand">Gita Saar</span>
+    </a>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+        <button type="button" data-lang="or" lang="or" aria-pressed="false">ଓଡ଼ିଆ</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="reg-hero" aria-labelledby="reg-title">
+      <div class="container reg-hero-inner">
+        <a class="back-link" href="index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span data-i18n="reg.back">Back to course details</span>
+        </a>
+        <p class="presenter" data-i18n="hero.presenter">ISKCON Brahmapur presents</p>
+        <h1 class="reg-title" id="reg-title" data-i18n="reg.title">Register for Gita Saar</h1>
+        <p class="reg-subtitle" data-i18n="reg.subtitle">Free · 18 days · Online · in Odia</p>
+      </div>
+    </section>
+
+    <div class="reg-body">
+      <div class="container reg-container">
+        <div class="form-card">
+          <form data-register-form novalidate>
+            <p class="form-intro" data-i18n="reg.intro">Fill in your details below. After you submit, you will join our WhatsApp group for the session link and updates.</p>
+            <p class="form-required-note" data-i18n="reg.required">Fields marked * are required.</p>
+            <div class="form-status" data-form-status role="alert" hidden></div>
+
+            <fieldset class="form-section">
+              <legend data-i18n="reg.section.you">About you</legend>
+
+              <div class="field">
+                <label for="f-name"><span data-i18n="reg.name">Full name</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-name" placeholder="Your full name" data-i18n-placeholder="reg.name.ph">
+                <p class="field-error" id="e-name" hidden></p>
+              </div>
+
+              <div class="field-row">
+                <fieldset class="field choice-field">
+                  <legend><span data-i18n="reg.gender">Gender</span> <span class="req" aria-hidden="true">*</span></legend>
+                  <div class="choice-group">
+                    <label class="choice"><input type="radio" name="gender" value="male" required aria-describedby="e-gender"><span data-i18n="reg.gender.male">Male</span></label>
+                    <label class="choice"><input type="radio" name="gender" value="female" aria-describedby="e-gender"><span data-i18n="reg.gender.female">Female</span></label>
+                  </div>
+                  <p class="field-error" id="e-gender" hidden></p>
+                </fieldset>
+
+                <div class="field">
+                  <label for="f-age"><span data-i18n="reg.age">Age group</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select id="f-age" name="ageGroup" required aria-describedby="e-ageGroup">
+                    <option value="" data-i18n="reg.age.choose">Select age group</option>
+                    <option value="under18" data-i18n="reg.age.u18">Under 18</option>
+                    <option value="18-25">18–25</option>
+                    <option value="26-35">26–35</option>
+                    <option value="36-50">36–50</option>
+                    <option value="51-65">51–65</option>
+                    <option value="above65" data-i18n="reg.age.65plus">Above 65</option>
+                  </select>
+                  <p class="field-error" id="e-ageGroup" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-occupation"><span data-i18n="reg.occupation">Occupation</span> <span class="req" aria-hidden="true">*</span></label>
+                <select id="f-occupation" name="occupation" required aria-describedby="e-occupation">
+                  <option value="" data-i18n="reg.occ.choose">Select occupation</option>
+                  <option value="student" data-i18n="reg.occ.student">Student</option>
+                  <option value="professional" data-i18n="reg.occ.professional">Working professional</option>
+                  <option value="business" data-i18n="reg.occ.business">Business</option>
+                  <option value="homemaker" data-i18n="reg.occ.homemaker">Homemaker</option>
+                  <option value="retired" data-i18n="reg.occ.retired">Retired</option>
+                  <option value="other" data-i18n="reg.other">Other</option>
+                </select>
+                <p class="field-error" id="e-occupation" hidden></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend data-i18n="reg.section.contact">Contact</legend>
+
+              <div class="field">
+                <label for="f-phone"><span data-i18n="reg.whatsapp">WhatsApp number</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="h-phone e-phone" placeholder="98765 43210">
+                <p class="field-hint" id="h-phone" data-i18n="reg.whatsapp.hint">10-digit mobile number. Outside India? Start with + and your country code.</p>
+                <p class="field-error" id="e-phone" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="f-email"><span data-i18n="reg.email">Email</span> <span class="optional" data-i18n="reg.optional">(optional)</span></label>
+                <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="e-email" placeholder="name@example.com">
+                <p class="field-error" id="e-email" hidden></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend data-i18n="reg.section.address">Where you live</legend>
+
+              <div class="field">
+                <label for="f-address"><span data-i18n="reg.address">Address</span> <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="f-address" name="address" rows="2" autocomplete="street-address" maxlength="200" required aria-describedby="e-address" placeholder="House no., street, area" data-i18n-placeholder="reg.address.ph"></textarea>
+                <p class="field-error" id="e-address" hidden></p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-city"><span data-i18n="reg.city">City / Town</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="60" required aria-describedby="e-city" placeholder="e.g. Brahmapur" data-i18n-placeholder="reg.city.ph">
+                  <p class="field-error" id="e-city" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="f-pin"><span data-i18n="reg.pin">PIN code</span> <span class="optional" data-i18n="reg.optional">(optional)</span></label>
+                  <input id="f-pin" name="pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" aria-describedby="e-pin" placeholder="760001">
+                  <p class="field-error" id="e-pin" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend data-i18n="reg.section.more">Almost done</legend>
+
+              <div class="field">
+                <label for="f-heard"><span data-i18n="reg.heard">How did you hear about Gita Saar?</span> <span class="optional" data-i18n="reg.optional">(optional)</span></label>
+                <select id="f-heard" name="heardFrom" aria-describedby="e-heardFrom">
+                  <option value="" data-i18n="reg.heard.choose">Select an option</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="friend" data-i18n="reg.heard.friend">Friend or family</option>
+                  <option value="temple" data-i18n="reg.heard.temple">ISKCON temple or devotee</option>
+                  <option value="social">Facebook / Instagram</option>
+                  <option value="youtube">YouTube</option>
+                  <option value="poster" data-i18n="reg.heard.poster">Poster or banner</option>
+                  <option value="other" data-i18n="reg.other">Other</option>
+                </select>
+                <p class="field-error" id="e-heardFrom" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="consent">
+                  <input id="f-consent" name="consent" type="checkbox" value="yes" required aria-describedby="e-consent">
+                  <span><span data-i18n="reg.consent">I agree that ISKCON Brahmapur may contact me on WhatsApp about Gita Saar and follow-up programmes.</span> <span class="req" aria-hidden="true">*</span></span>
+                </label>
+                <p class="field-error" id="e-consent" hidden></p>
+              </div>
+            </fieldset>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="btn btn-saffron btn-lg btn-block" type="submit">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span data-submit-label data-i18n="reg.submit">Register &amp; join WhatsApp group</span>
+            </button>
+            <p class="form-privacy" data-i18n="reg.privacyNote">Your details are used only by ISKCON Brahmapur and are never sold or shared.</p>
+          </form>
+
+          <div class="success" data-success tabindex="-1" hidden>
+            <svg class="success-icon" aria-hidden="true" focusable="false"><use href="#icon-lotus"/></svg>
+            <h2 data-i18n="ok.title">Hare Krishna! You are registered.</h2>
+            <p data-success-text data-i18n="ok.text">Thank you for joining Gita Saar. Taking you to our WhatsApp group for the session link and updates…</p>
+            <a class="btn btn-whatsapp btn-lg" href="index.html" data-success-join hidden>
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 9.5c.4 2.3 2.6 4.6 5 5l1.1-1.4-1.9-.9-.8.8c-.9-.4-1.6-1.1-2-2l.8-.8-.9-1.9Z"/></svg>
+              <span data-i18n="ok.button">Join the WhatsApp group</span>
+            </a>
+            <p class="success-manual" data-success-manual data-i18n="ok.manual" hidden>If WhatsApp does not open automatically, tap the button above.</p>
+            <p class="success-demo" data-success-demo data-i18n="ok.demo" hidden>Preview mode: nothing was saved because the Google Sheet is not connected yet.</p>
+            <div class="success-actions">
+              <button class="btn btn-outline" type="button" data-register-another><span data-i18n="ok.another">Register another person</span></button>
+              <a class="btn btn-text" href="index.html" data-i18n="reg.back">Back to course details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/iskcon-brahmapur-mark.svg" alt="" width="44" height="44">
+        <div>
+          <p class="footer-name" data-i18n="brand">Gita Saar</p>
+          <p class="footer-tagline" data-i18n="footer.tagline">A free online Bhagavad Gita course by ISKCON Brahmapur</p>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="register.html" data-i18n="nav.register">Register</a></li>
+        <li><a href="index.html#faq" data-i18n="nav.faq">FAQ</a></li>
+      </ul>
+      <p class="footer-copy" data-i18n="footer.copy">© ISKCON Brahmapur</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/register.js"></script>
+</body>
+</html>

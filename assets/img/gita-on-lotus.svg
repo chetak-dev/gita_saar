@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="600" viewBox="0 0 800 600">
+  <title>Our philosophy</title>
+  <desc>Original symbolic illustration: an open Bhagavad-gita resting on a lotus, rays of light behind it, a string of japa beads and a ghee lamp. Artist's impression.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1616"/><stop offset=".55" stop-color="#8a2727"/><stop offset="1" stop-color="#c6551c"/></linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".6" stop-color="#ffb347" stop-opacity=".35"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3e2c4"/></linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8862b"/><stop offset="1" stop-color="#7a4a1a"/></linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd1dc"/><stop offset="1" stop-color="#e86a8a"/></linearGradient>
+    <linearGradient id="petalDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a1b8"/><stop offset="1" stop-color="#c94a6c"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7a8a" stop-opacity=".9"/><stop offset="1" stop-color="#1e4a5a"/></linearGradient>
+    <g id="bead"><circle r="6" fill="#8b5a2b"/><circle r="2.2" cx="-1.8" cy="-1.8" fill="#d0946a" opacity=".85"/></g>
+    <g id="ray"><path d="M0 0 L-16 -260 L16 -260 Z" fill="#ffd77c" opacity=".16"/></g>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g transform="translate(400 330)">
+    <use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(20)"/><use xlink:href="#ray" transform="rotate(40)"/><use xlink:href="#ray" transform="rotate(60)"/><use xlink:href="#ray" transform="rotate(80)"/><use xlink:href="#ray" transform="rotate(-20)"/><use xlink:href="#ray" transform="rotate(-40)"/><use xlink:href="#ray" transform="rotate(-60)"/><use xlink:href="#ray" transform="rotate(-80)"/>
+  </g>
+  <circle cx="400" cy="300" r="210" fill="url(#halo)"/>
+  <g fill="none" stroke="#ffd77c" opacity=".35"><circle cx="400" cy="300" r="150" stroke-width="1.5" stroke-dasharray="4 10"/><circle cx="400" cy="300" r="176" stroke-width="1"/></g>
+  <g transform="translate(400 300)" fill="#ffe4a8" opacity=".55">
+    <path d="M0 -190 L4 -180 L0 -172 L-4 -180 Z"/><path d="M0 190 L4 180 L0 172 L-4 180 Z"/><path d="M-190 0 L-180 4 L-172 0 L-180 -4 Z"/><path d="M190 0 L180 4 L172 0 L180 -4 Z"/>
+  </g>
+  <ellipse cx="400" cy="512" rx="300" ry="42" fill="url(#water)"/>
+  <g fill="none" stroke="#9fd6e0" stroke-width="2" opacity=".45"><path d="M160 508 Q220 498 280 508 T400 508"/><path d="M430 522 Q500 512 560 522 T650 520"/></g>
+  <g transform="translate(400 470)">
+    <path d="M-150 0 C-150 -70 -110 -110 -80 -120 C-90 -60 -70 -20 0 8 Z" fill="url(#petalDark)"/>
+    <path d="M150 0 C150 -70 110 -110 80 -120 C90 -60 70 -20 0 8 Z" fill="url(#petalDark)"/>
+    <path d="M-110 6 C-120 -80 -70 -130 -40 -140 C-50 -80 -30 -30 0 10 Z" fill="url(#petal)"/>
+    <path d="M110 6 C120 -80 70 -130 40 -140 C50 -80 30 -30 0 10 Z" fill="url(#petal)"/>
+    <path d="M-60 10 C-80 -70 -40 -140 0 -160 C40 -140 80 -70 60 10 Z" fill="url(#petal)"/>
+    <path d="M-170 12 C-160 -30 -140 -50 -120 -56 C-124 -30 -110 -6 -90 12 Z" fill="#e2547a" opacity=".85"/>
+    <path d="M170 12 C160 -30 140 -50 120 -56 C124 -30 110 -6 90 12 Z" fill="#e2547a" opacity=".85"/>
+    <path d="M-190 14 H190 C190 40 100 58 0 58 C-100 58 -190 40 -190 14 Z" fill="#c94a6c"/>
+    <path d="M-170 16 H170 C170 34 90 46 0 46 C-90 46 -170 34 -170 16 Z" fill="#e86a8a" opacity=".7"/>
+  </g>
+  <g transform="translate(400 372)">
+    <path d="M-176 0 Q-88 -26 0 -8 Q88 -26 176 0 L176 18 Q88 -6 0 12 Q-88 -6 -176 18 Z" fill="url(#cover)"/>
+    <path d="M-166 -4 Q-84 -30 -4 -12 L-4 4 Q-84 -14 -166 12 Z" fill="url(#page)"/>
+    <path d="M166 -4 Q84 -30 4 -12 L4 4 Q84 -14 166 12 Z" fill="url(#page)"/>
+    <path d="M-160 -8 Q-82 -34 -6 -16 L-6 -12 Q-82 -30 -160 -4 Z" fill="#fff" opacity=".8"/>
+    <path d="M160 -8 Q82 -34 6 -16 L6 -12 Q82 -30 160 -4 Z" fill="#fff" opacity=".8"/>
+    <g fill="none" stroke="#b08a5a" stroke-width="2" opacity=".75" stroke-linecap="round">
+      <path d="M-146 -10 Q-84 -30 -20 -16"/><path d="M-142 -1 Q-84 -21 -22 -9"/><path d="M-136 8 Q-84 -12 -26 -2"/>
+      <path d="M146 -10 Q84 -30 20 -16"/><path d="M142 -1 Q84 -21 22 -9"/><path d="M136 8 Q84 -12 26 -2"/>
+    </g>
+    <path d="M-4 -14 V4 M4 -14 V4" stroke="#7a4a1a" stroke-width="2"/>
+    <path d="M0 -20 V26" stroke="#d9a441" stroke-width="3"/>
+    <path d="M0 26 L-7 40 L0 36 L7 40 Z" fill="#c0392b"/>
+    <g transform="translate(-92 -30)" fill="#8a2727" font-family="serif" font-size="30" font-weight="700" text-anchor="middle"><text y="0" opacity=".9">ॐ</text></g>
+    <g transform="translate(92 -30)" fill="#8a2727" font-family="serif" font-size="30" font-weight="700" text-anchor="middle"><text y="0" opacity=".9">ॐ</text></g>
+  </g>
+  <g transform="translate(150 470)">
+    <path d="M-60 0 C-60 -46 60 -46 60 0 C60 40 -60 40 -60 0 Z" fill="none" stroke="#e8c9a0" stroke-width="1.5" opacity=".7"/>
+    <use xlink:href="#bead" transform="translate(-60 0)"/><use xlink:href="#bead" transform="translate(-52 -18)"/><use xlink:href="#bead" transform="translate(-36 -30)"/><use xlink:href="#bead" transform="translate(-16 -35)"/><use xlink:href="#bead" transform="translate(6 -36)"/><use xlink:href="#bead" transform="translate(28 -31)"/><use xlink:href="#bead" transform="translate(46 -20)"/><use xlink:href="#bead" transform="translate(58 -2)"/><use xlink:href="#bead" transform="translate(54 16)"/><use xlink:href="#bead" transform="translate(38 28)"/><use xlink:href="#bead" transform="translate(16 34)"/><use xlink:href="#bead" transform="translate(-8 35)"/><use xlink:href="#bead" transform="translate(-30 30)"/><use xlink:href="#bead" transform="translate(-48 18)"/>
+    <circle cx="0" cy="44" r="8" fill="#d9a441"/><path d="M0 52 V72" stroke="#d9a441" stroke-width="3"/><path d="M-6 72 Q0 84 6 72" fill="none" stroke="#d9a441" stroke-width="3"/>
+  </g>
+  <g transform="translate(650 480)">
+    <rect x="-24" y="0" width="48" height="16" rx="6" fill="#d9a441"/>
+    <rect x="-7" y="-46" width="14" height="46" fill="#d9a441"/>
+    <ellipse cx="0" cy="-48" rx="30" ry="9" fill="#e6b556"/>
+    <path d="M0 -54 C13 -70 8 -92 0 -108 C-8 -92 -13 -70 0 -54 Z" fill="#ff9f1c"/>
+    <path d="M0 -60 C6 -70 4 -84 0 -94 C-4 -84 -6 -70 0 -60 Z" fill="#ffe08a"/>
+    <circle cx="0" cy="-84" r="34" fill="#ffd54a" opacity=".16"/>
+  </g>
+  <g fill="#ffe4a8" opacity=".7">
+    <circle cx="120" cy="120" r="3"/><circle cx="200" cy="80" r="2"/><circle cx="640" cy="90" r="2.5"/><circle cx="700" cy="160" r="3"/><circle cx="560" cy="60" r="2"/><circle cx="90" cy="230" r="2"/><circle cx="720" cy="260" r="2"/>
+  </g>
+</svg>

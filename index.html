@@ -195,7 +195,6 @@
           </a>
           <a class="btn btn-ghost btn-lg" href="#about" data-i18n="hero.secondary">Explore the course</a>
         </div>
-        <p class="hero-note" data-i18n="hero.note">Open to everyone: students, working professionals, families and seniors</p>
 
         <figure class="verse">
           <div class="verse-ornament" aria-hidden="true">
@@ -213,9 +212,11 @@
     <div class="sheet">
       <section class="section about" id="about" aria-labelledby="about-title">
         <div class="container about-grid">
-          <div class="about-text">
+          <div class="about-heading">
             <p class="section-label" data-i18n="about.label">About the course</p>
             <h2 class="section-title" id="about-title" data-i18n="about.title">Ancient wisdom for modern life</h2>
+          </div>
+          <div class="about-body">
             <p class="about-copy" data-i18n="about.p1">The Bhagavad Gita is the guidance Lord Krishna gave Arjuna on the battlefield of Kurukshetra, when Arjuna was confused and overwhelmed. Its 700 verses answer the questions we all face: Who am I? What should I do? How can I be truly happy?</p>
             <p class="about-copy" data-i18n="about.p2">In Gita Saar we explore one chapter a day for 18 days, explained simply in Odia, with practical lessons you can use the same day. Join online from home. It is completely free.</p>
             <ul class="stats">
@@ -224,9 +225,6 @@
               <li class="stat"><span class="stat-value" data-i18n="about.stat.free">Free</span><span class="stat-label" data-i18n="about.stat.freeLabel">for everyone</span></li>
             </ul>
           </div>
-          <figure class="about-art">
-            <img src="assets/img/gita-on-lotus.svg" alt="An open Bhagavad Gita resting on a lotus, glowing with light" data-i18n-alt="about.imageAlt" width="800" height="600" loading="lazy" decoding="async">
-          </figure>
         </div>
       </section>
 
@@ -238,32 +236,50 @@
           </div>
           <ul class="benefit-grid">
             <li class="benefit-card">
-              <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 10c3-3.5 6-3.5 9 0s6 3.5 9 0"/><path d="M3 15.5c3-3.5 6-3.5 9 0s6 3.5 9 0"/></svg></span>
+              <div class="benefit-top" aria-hidden="true">
+                <span class="benefit-icon"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 10c3-3.5 6-3.5 9 0s6 3.5 9 0"/><path d="M3 15.5c3-3.5 6-3.5 9 0s6 3.5 9 0"/></svg></span>
+                <span class="benefit-num">01</span>
+              </div>
               <h3 data-i18n="benefits.calm.title">A calm, steady mind</h3>
               <p data-i18n="benefits.calm.text">Practical tools from the Gita to handle stress, worry and anger.</p>
             </li>
             <li class="benefit-card">
-              <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+              <div class="benefit-top" aria-hidden="true">
+                <span class="benefit-icon"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+                <span class="benefit-num">02</span>
+              </div>
               <h3 data-i18n="benefits.decisions.title">Clear decisions</h3>
               <p data-i18n="benefits.decisions.text">Guidance for choices in studies, career and family life.</p>
             </li>
             <li class="benefit-card">
-              <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5c2 2.6 3.2 4.3 3.2 6.1a3.2 3.2 0 0 1-6.4 0c0-1.8 1.2-3.5 3.2-6.1Z"/><path d="M3.5 14.5h17c-.8 3.5-4.2 6-8.5 6s-7.7-2.5-8.5-6Z"/></svg></span>
+              <div class="benefit-top" aria-hidden="true">
+                <span class="benefit-icon"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5c2 2.6 3.2 4.3 3.2 6.1a3.2 3.2 0 0 1-6.4 0c0-1.8 1.2-3.5 3.2-6.1Z"/><path d="M3.5 14.5h17c-.8 3.5-4.2 6-8.5 6s-7.7-2.5-8.5-6Z"/></svg></span>
+                <span class="benefit-num">03</span>
+              </div>
               <h3 data-i18n="benefits.self.title">Know your true self</h3>
               <p data-i18n="benefits.self.text">Understand who you really are, beyond the body and mind.</p>
             </li>
             <li class="benefit-card">
-              <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>
+              <div class="benefit-top" aria-hidden="true">
+                <span class="benefit-icon"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>
+                <span class="benefit-num">04</span>
+              </div>
               <h3 data-i18n="benefits.work.title">Work without anxiety</h3>
               <p data-i18n="benefits.work.text">Give your best to every duty without fearing the results.</p>
             </li>
             <li class="benefit-card">
-              <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.3a4.6 4.6 0 0 1 5.2 4.7"/></svg></span>
+              <div class="benefit-top" aria-hidden="true">
+                <span class="benefit-icon"><svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.3a4.6 4.6 0 0 1 5.2 4.7"/></svg></span>
+                <span class="benefit-num">05</span>
+              </div>
               <h3 data-i18n="benefits.relationships.title">Happier relationships</h3>
               <p data-i18n="benefits.relationships.text">Bring patience, respect and love into your home.</p>
             </li>
             <li class="benefit-card">
-              <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z"/></svg></span>
+              <div class="benefit-top" aria-hidden="true">
+                <span class="benefit-icon"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z"/></svg></span>
+                <span class="benefit-num">06</span>
+              </div>
               <h3 data-i18n="benefits.bhakti.title">Lasting joy through bhakti</h3>
               <p data-i18n="benefits.bhakti.text">Discover the Gita’s highest teaching: loving devotion to Krishna.</p>
             </li>
@@ -286,8 +302,8 @@
       </section>
 
       <section class="section faq" id="faq" aria-labelledby="faq-title">
-        <div class="container">
-          <div class="section-head">
+        <div class="container faq-grid">
+          <div class="faq-head">
             <p class="section-label" data-i18n="faq.label">Questions</p>
             <h2 class="section-title" id="faq-title" data-i18n="faq.title">Frequently asked questions</h2>
           </div>

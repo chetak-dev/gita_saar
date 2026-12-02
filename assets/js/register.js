@@ -49,7 +49,6 @@
     address: () => (value('address').length >= 3 ? null : 'err.required'),
     city: () => (value('city').length >= 2 ? null : 'err.required'),
     pin: () => (!value('pin') || PIN_PATTERN.test(value('pin')) ? null : 'err.pin'),
-    consent: () => (form.elements.consent.checked ? null : 'err.consent'),
   };
 
   const serverErrorKeys = {
@@ -57,7 +56,6 @@
     phone: 'err.phone',
     email: 'err.email',
     pin: 'err.pin',
-    consent: 'err.consent',
     address: 'err.required',
     city: 'err.required',
     gender: 'err.choose',
@@ -121,7 +119,8 @@
     city: value('city'),
     pin: value('pin'),
     heardFrom: value('heardFrom'),
-    consent: form.elements.consent.checked ? 'yes' : '',
+    // Registering means asking to join the WhatsApp group; the backend records this as consent.
+    consent: 'yes',
     lang: getLang(),
     website: form.elements.website.value,
   });

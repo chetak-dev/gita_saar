@@ -41,6 +41,7 @@ html {
   scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  background: var(--night-950);
 }
 
 body {
@@ -49,8 +50,19 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   color: var(--text-on-dark);
-  background: var(--night-950);
   -webkit-font-smoothing: antialiased;
+}
+
+/* One shared night-sky background for every page, fixed behind all sections */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 30% at 50% 0%, rgba(76, 110, 220, 0.12), transparent 70%),
+    linear-gradient(180deg, var(--night-800) 0%, var(--night-900) 25%, var(--night-950) 100%);
+  pointer-events: none;
 }
 
 html:lang(or) body {
@@ -265,11 +277,6 @@ svg {
   min-height: 100svh;
   padding: calc(var(--header-h) + 1.5rem) clamp(1.1rem, 5vw, 3rem) 3.5rem;
   text-align: center;
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 105%, rgba(32, 178, 170, 0.16), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 88% 8%, rgba(76, 110, 220, 0.22), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 8% 30%, rgba(76, 110, 220, 0.14), transparent 70%),
-    linear-gradient(180deg, var(--night-950) 0%, var(--night-900) 55%, var(--night-800) 100%);
 }
 
 /* Star field */
@@ -637,9 +644,6 @@ svg {
 
 .sheet {
   position: relative;
-  background:
-    radial-gradient(ellipse 60% 30% at 50% 0%, rgba(76, 110, 220, 0.12), transparent 70%),
-    linear-gradient(180deg, var(--night-800) 0%, var(--night-900) 25%, var(--night-950) 100%);
   color: var(--text-on-dark);
 }
 
@@ -944,9 +948,7 @@ svg {
   overflow: hidden;
   padding: clamp(4rem, 9vw, 6.5rem) 0;
   text-align: center;
-  background:
-    radial-gradient(ellipse 55% 70% at 50% 50%, rgba(245, 158, 50, 0.24), transparent 70%),
-    linear-gradient(180deg, var(--night-900) 0%, var(--night-950) 100%);
+  box-shadow: inset 0 1px 0 rgba(246, 223, 160, 0.12);
 }
 
 /* Radiating rays */
@@ -1003,7 +1005,6 @@ svg {
 .site-footer {
   padding: 2.5rem 0 2rem;
   border-top: 1px solid rgba(246, 223, 160, 0.12);
-  background: var(--night-950);
   color: var(--muted-on-dark);
 }
 
@@ -1071,19 +1072,12 @@ svg {
 
 /* ---------- Registration page ---------- */
 
-.page-register {
-  background: var(--cream-50);
-}
-
 .reg-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: calc(var(--header-h) + 1.25rem) 0 4.5rem;
   text-align: center;
-  background:
-    radial-gradient(ellipse 55% 70% at 50% 55%, rgba(245, 158, 50, 0.22), transparent 70%),
-    linear-gradient(180deg, var(--night-950) 0%, var(--night-900) 60%, var(--night-800) 100%);
 }
 
 .reg-hero-inner {

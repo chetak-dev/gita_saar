@@ -14,15 +14,17 @@
   const manualNote = success.querySelector('[data-success-manual]');
   const demoNote = success.querySelector('[data-success-demo]');
   const anotherButton = success.querySelector('[data-register-another]');
+  const countdown = success.querySelector('[data-countdown]');
+  const countdownNumber = success.querySelector('[data-countdown-number]');
 
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const PIN_PATTERN = /^[1-9]\d{5}$/;
   const WHATSAPP_GROUP_PATTERN = /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+(\?[\w=&-]*)?$/;
-  const REDIRECT_DELAY_MS = 3000;
+  const REDIRECT_SECONDS = 5;
   const REQUEST_TIMEOUT_MS = 20000;
   const SHARED_FAMILY_FIELDS = ['phone', 'address', 'city', 'pin', 'heardFrom'];
   const isLocalPreview = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
-  let redirectTimer = null;
+  let countdownTimer = null;
 
   // Keep in sync with normalizePhone_ in apps-script/Code.gs.
   const normalizePhone = (raw) => {
@@ -146,6 +148,30 @@
     }
   };
 
+  const replayAnimation = (el, className) => {
+    el.classList.remove(className);
+    void el.offsetWidth; // force a reflow so the CSS animation starts again
+    el.classList.add(className);
+  };
+
+  const startCountdown = (url) => {
+    let remaining = REDIRECT_SECONDS;
+    countdownNumber.textContent = String(remaining);
+    countdown.style.setProperty('--countdown-duration', `${REDIRECT_SECONDS}s`);
+    countdown.hidden = false;
+    replayAnimation(countdown, 'is-running');
+    countdownTimer = window.setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        window.clearInterval(countdownTimer);
+        window.location.assign(url);
+        return;
+      }
+      countdownNumber.textContent = String(remaining);
+      replayAnimation(countdownNumber, 'is-ticking');
+    }, 1000);
+  };
+
   const showSuccess = (result) => {
     const url = typeof result.whatsappUrl === 'string' && WHATSAPP_GROUP_PATTERN.test(result.whatsappUrl)
       ? result.whatsappUrl
@@ -156,9 +182,10 @@
     joinLink.hidden = !url;
     manualNote.hidden = !url;
     demoNote.hidden = !result.demo;
+    countdown.hidden = true;
     if (url) {
       joinLink.href = url;
-      redirectTimer = window.setTimeout(() => window.location.assign(url), REDIRECT_DELAY_MS);
+      startCountdown(url);
     }
     success.scrollIntoView({ block: 'center' });
     success.focus({ preventScroll: true });
@@ -211,7 +238,8 @@
   form.addEventListener('change', revalidate);
 
   anotherButton.addEventListener('click', () => {
-    window.clearTimeout(redirectTimer);
+    window.clearInterval(countdownTimer);
+    countdown.hidden = true;
     const kept = Object.fromEntries(SHARED_FAMILY_FIELDS.map((name) => [name, form.elements[name].value]));
     form.reset();
     SHARED_FAMILY_FIELDS.forEach((name) => { form.elements[name].value = kept[name]; });

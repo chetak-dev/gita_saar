@@ -1350,6 +1350,76 @@ svg {
   color: var(--ink-muted);
 }
 
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.4rem;
+}
+
+.countdown-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+.countdown-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.countdown-ring circle {
+  fill: none;
+  stroke-width: 8;
+}
+
+.countdown-track {
+  stroke: rgba(11, 110, 98, 0.14);
+}
+
+/* Dash length = circle circumference (2 × π × 52) */
+.countdown-progress {
+  stroke: #0b6e62;
+  stroke-dasharray: 326.73;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+}
+
+.countdown.is-running .countdown-progress {
+  animation: countdown-drain var(--countdown-duration, 5s) linear forwards;
+}
+
+.countdown-number {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #0b6e62;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.countdown-number.is-ticking {
+  animation: countdown-tick 0.45s ease-out;
+}
+
+.success .countdown-label {
+  margin-top: 0.5rem;
+  color: #0b6e62;
+  font-weight: 600;
+}
+
+@keyframes countdown-drain {
+  to { stroke-dashoffset: 326.73; }
+}
+
+@keyframes countdown-tick {
+  from { opacity: 0.2; transform: scale(1.45); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 .btn-whatsapp {
   margin-top: 1.5rem;
   background: #0b6e62;
@@ -1706,7 +1776,9 @@ html:lang(or) .success h2 {
   .aura,
   .mandala,
   .feather,
-  .btn-saffron::after {
+  .btn-saffron::after,
+  .countdown.is-running .countdown-progress,
+  .countdown-number.is-ticking {
     animation: none;
   }
 

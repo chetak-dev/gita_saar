@@ -3,6 +3,7 @@
 
 const SHEET_REGISTRATIONS = 'Registrations';
 const SHEET_SETTINGS = 'Settings';
+const TEAM_SHEET_PROPERTY = 'TEAM_SPREADSHEET_ID';
 
 const HEADERS = [
   'Timestamp', 'Full name', 'WhatsApp', 'WhatsApp chat link', 'Gender', 'Age group', 'Occupation',
@@ -80,8 +81,42 @@ function setup() {
   }
 }
 
+// Run once to keep registrations in a separate spreadsheet you can share with your team,
+// so team members never get access to the Settings tab or this script.
+function createTeamSheet() {
+  const properties = PropertiesService.getScriptProperties();
+  const existingId = properties.getProperty(TEAM_SHEET_PROPERTY);
+  if (existingId) {
+    console.log('Team sheet already set up: ' + SpreadsheetApp.openById(existingId).getUrl());
+    return;
+  }
+
+  const team = SpreadsheetApp.create('Gita Saar – Registrations (team)');
+  team.setSpreadsheetTimeZone('Asia/Kolkata');
+  const sheet = team.getSheets()[0].setName(SHEET_REGISTRATIONS);
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
+  sheet.setFrozenRows(1);
+
+  const local = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_REGISTRATIONS);
+  if (local && local.getLastRow() > 1) {
+    const rows = local.getRange(2, 1, local.getLastRow() - 1, HEADERS.length).getValues();
+    sheet.getRange(2, 1, rows.length, HEADERS.length).setValues(rows.map(function (row) { return row.map(safeCell_); }));
+  }
+  if (local) local.setName(SHEET_REGISTRATIONS + ' (moved to team sheet)');
+
+  // The team may edit only the follow-up columns; everything the website filled in stays as submitted.
+  const lastDataColumn = String.fromCharCode(64 + HEADERS.length - 2);
+  const protection = sheet.getRange('A:' + lastDataColumn).protect().setDescription('Filled in by the website');
+  protection.removeEditors(protection.getEditors());
+  if (protection.canDomainEdit()) protection.setDomainEdit(false);
+
+  properties.setProperty(TEAM_SHEET_PROPERTY, team.getId());
+  console.log('Share this sheet with your team: ' + team.getUrl());
+}
+
 function getRegistrationsSheet_() {
-  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const teamId = PropertiesService.getScriptProperties().getProperty(TEAM_SHEET_PROPERTY);
+  const spreadsheet = teamId ? SpreadsheetApp.openById(teamId) : SpreadsheetApp.getActiveSpreadsheet();
   let sheet = spreadsheet.getSheetByName(SHEET_REGISTRATIONS);
   if (!sheet) {
     sheet = spreadsheet.insertSheet(SHEET_REGISTRATIONS);
@@ -185,10 +220,12 @@ function toRow_(data) {
     '',
     '',
   ];
-  return row.map(function (cell) {
-    // Stop text such as "=IMPORTXML(...)" or "+91..." from being run as a spreadsheet formula.
-    return typeof cell === 'string' && /^[=+\-@\t\r]/.test(cell) ? "'" + cell : cell;
-  });
+  return row.map(safeCell_);
+}
+
+// Stop text such as "=IMPORTXML(...)" or "+91..." from being run as a spreadsheet formula.
+function safeCell_(cell) {
+  return typeof cell === 'string' && /^[=+\-@\t\r]/.test(cell) ? "'" + cell : cell;
 }
 
 function json_(payload) {

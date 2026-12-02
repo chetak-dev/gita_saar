@@ -1065,7 +1065,7 @@ svg {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: calc(var(--header-h) + 2rem) 0 6.5rem;
+  padding: calc(var(--header-h) + 1.25rem) 0 4.5rem;
   text-align: center;
   background:
     radial-gradient(ellipse 55% 70% at 50% 55%, rgba(245, 158, 50, 0.22), transparent 70%),
@@ -1080,36 +1080,12 @@ svg {
   align-items: center;
 }
 
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 1.4rem;
-  color: var(--gold-200);
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-
-.back-link svg {
-  width: 1.1em;
-  height: 1.1em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .reg-title {
   margin: 0;
   padding: 0 0.05em 0.08em;
   color: var(--gold-300);
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 7vw, 3.75rem);
+  font-size: clamp(1.9rem, 6vw, 3rem);
   font-weight: 700;
   font-synthesis: none;
   line-height: 1.1;
@@ -1125,7 +1101,7 @@ svg {
 .reg-body {
   position: relative;
   z-index: 2;
-  margin-top: -4.5rem;
+  margin-top: -3.25rem;
   padding-bottom: clamp(3rem, 8vw, 5rem);
 }
 
@@ -1142,20 +1118,8 @@ svg {
   box-shadow: 0 40px 80px -40px rgba(7, 13, 36, 0.45);
 }
 
-.form-intro {
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 1.05rem;
-}
-
-.form-required-note {
-  margin: 0.4rem 0 0;
-  color: var(--ink-muted);
-  font-size: 0.9rem;
-}
-
 .form-status {
-  margin-top: 1.25rem;
+  margin: 0 0 1rem;
   padding: 0.85rem 1.1rem;
   border: 1px solid #f3c1bb;
   border-radius: 14px;
@@ -1164,47 +1128,30 @@ svg {
   font-weight: 600;
 }
 
-.form-section {
-  min-width: 0;
-  margin: 2rem 0 0;
-  padding: 0;
-  border: 0;
-}
-
-.form-section > legend {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  margin-bottom: 0.25rem;
-  padding: 0;
-  color: var(--maroon-800);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  font-synthesis: none;
-}
-
-.form-section > legend::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--line-light), transparent);
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 0.75rem;
 }
 
 .field {
   min-width: 0;
-  margin: 1.1rem 0 0;
+  margin: 0;
   padding: 0;
   border: 0;
+}
+
+.field--full {
+  grid-column: 1 / -1;
 }
 
 .field > label:not(.consent),
 .choice-field > legend {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.3rem;
   padding: 0;
   color: var(--ink);
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
@@ -1225,8 +1172,8 @@ svg {
 .form-card textarea {
   display: block;
   width: 100%;
-  min-height: 50px;
-  padding: 0.7rem 0.95rem;
+  min-height: 46px;
+  padding: 0.6rem 0.85rem;
   border: 1.5px solid #e3d3bf;
   border-radius: 14px;
   background-color: #fff;
@@ -1235,11 +1182,6 @@ svg {
   font-size: 1rem;
   line-height: 1.4;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.form-card textarea {
-  min-height: 84px;
-  resize: vertical;
 }
 
 .form-card select {
@@ -1284,12 +1226,6 @@ svg {
   font-weight: 600;
 }
 
-.field-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 1rem;
-}
-
 .choice-group {
   display: flex;
   gap: 0.6rem;
@@ -1314,8 +1250,8 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
-  padding: 0.6rem 1rem;
+  min-height: 46px;
+  padding: 0.5rem 1rem;
   border: 1.5px solid #e3d3bf;
   border-radius: 14px;
   background: #fff;
@@ -1343,6 +1279,8 @@ svg {
   align-items: flex-start;
   gap: 0.75rem;
   color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
   cursor: pointer;
 }
 
@@ -1365,7 +1303,7 @@ svg {
 
 .btn-block {
   width: 100%;
-  margin-top: 2rem;
+  margin-top: 1.4rem;
 }
 
 .btn:disabled {
@@ -1481,10 +1419,6 @@ svg {
 }
 
 @media (max-width: 560px) {
-  .field-row {
-    grid-template-columns: 1fr;
-  }
-
   .form-card {
     border-radius: 22px;
   }
@@ -1562,12 +1496,6 @@ html:lang(or) .stat-value {
   line-height: 1.3;
 }
 
-html:lang(hi) .form-section > legend,
-html:lang(or) .form-section > legend {
-  font-size: 1.3rem;
-  line-height: 1.45;
-}
-
 html:lang(hi) .reg-title,
 html:lang(or) .reg-title,
 html:lang(hi) .cta-title,
@@ -1615,8 +1543,57 @@ html:lang(or) .success h2 {
     display: none;
   }
 
-  .facts {
+  .hero {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h) + 0.75rem);
+  }
+
+  .presenter {
+    margin-bottom: 0.5rem;
+  }
+
+  .presenter::before,
+  .presenter::after {
+    width: 16px;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 13vw, 3.75rem);
+  }
+
+  .hero-subtitle {
+    margin-top: 0.2rem;
+    font-size: 1.2rem;
+  }
+
+  .hero-tagline {
+    margin-top: 0.7rem;
+    font-size: 1rem;
+  }
+
+  /* On phones the buttons come before the facts so both are visible without scrolling. */
+  .hero-actions {
+    order: 1;
+    margin-top: 1.1rem;
     gap: 0.6rem;
+  }
+
+  .facts {
+    order: 2;
+    margin-top: 1.5rem;
+    gap: 0.6rem;
+  }
+
+  .hero-note {
+    order: 3;
+  }
+
+  .verse {
+    order: 4;
   }
 
   .fact {
@@ -1716,7 +1693,7 @@ html:lang(or) .success h2 {
   }
 
   .btn-lg {
-    padding: 0.9rem 1.5rem;
+    padding: 0.8rem 1.25rem;
   }
 }
 

@@ -6,7 +6,7 @@
   <title>Register · Gita Saar</title>
   <meta name="description" content="Register for Gita Saar, a free 18-day online Bhagavad Gita course in Odia by ISKCON Brahmapur.">
   <meta name="theme-color" content="#070d24">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/iskcon-brahmapur-logo-96.png" type="image/png">
   <link rel="canonical" href="https://gitasaar-lake.vercel.app/register.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gita Saar · ISKCON Brahmapur">
@@ -46,7 +46,7 @@
 
   <header class="site-header" data-header>
     <a class="brand" href="index.html">
-      <img class="brand-mark" src="assets/img/iskcon-brahmapur-mark.svg" alt="" width="40" height="40">
+      <img class="brand-mark" src="assets/img/iskcon-brahmapur-logo-96.png" alt="" width="40" height="40">
       <span class="brand-text" data-i18n="brand">Gita Saar</span>
     </a>
     <div class="header-actions">
@@ -61,11 +61,6 @@
   <main>
     <section class="reg-hero" aria-labelledby="reg-title">
       <div class="container reg-hero-inner">
-        <a class="back-link" href="index.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-          <span data-i18n="reg.back">Back to course details</span>
-        </a>
-        <p class="presenter" data-i18n="hero.presenter">ISKCON Brahmapur presents</p>
         <h1 class="reg-title" id="reg-title" data-i18n="reg.title">Register for Gita Saar</h1>
         <p class="reg-subtitle" data-i18n="reg.subtitle">Free · 18 days · Online · in Odia</p>
       </div>
@@ -75,48 +70,42 @@
       <div class="container reg-container">
         <div class="form-card">
           <form data-register-form novalidate>
-            <p class="form-intro" data-i18n="reg.intro">Fill in your details below. After you submit, you will join our WhatsApp group for the session link and updates.</p>
-            <p class="form-required-note" data-i18n="reg.required">Fields marked * are required.</p>
             <div class="form-status" data-form-status role="alert" hidden></div>
 
-            <fieldset class="form-section">
-              <legend data-i18n="reg.section.you">About you</legend>
-
-              <div class="field">
+            <div class="form-grid">
+              <div class="field field--full">
                 <label for="f-name"><span data-i18n="reg.name">Full name</span> <span class="req" aria-hidden="true">*</span></label>
                 <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-name" placeholder="Your full name" data-i18n-placeholder="reg.name.ph">
                 <p class="field-error" id="e-name" hidden></p>
               </div>
 
-              <div class="field-row">
-                <fieldset class="field choice-field">
-                  <legend><span data-i18n="reg.gender">Gender</span> <span class="req" aria-hidden="true">*</span></legend>
-                  <div class="choice-group">
-                    <label class="choice"><input type="radio" name="gender" value="male" required aria-describedby="e-gender"><span data-i18n="reg.gender.male">Male</span></label>
-                    <label class="choice"><input type="radio" name="gender" value="female" aria-describedby="e-gender"><span data-i18n="reg.gender.female">Female</span></label>
-                  </div>
-                  <p class="field-error" id="e-gender" hidden></p>
-                </fieldset>
-
-                <div class="field">
-                  <label for="f-age"><span data-i18n="reg.age">Age group</span> <span class="req" aria-hidden="true">*</span></label>
-                  <select id="f-age" name="ageGroup" required aria-describedby="e-ageGroup">
-                    <option value="" data-i18n="reg.age.choose">Select age group</option>
-                    <option value="under18" data-i18n="reg.age.u18">Under 18</option>
-                    <option value="18-25">18–25</option>
-                    <option value="26-35">26–35</option>
-                    <option value="36-50">36–50</option>
-                    <option value="51-65">51–65</option>
-                    <option value="above65" data-i18n="reg.age.65plus">Above 65</option>
-                  </select>
-                  <p class="field-error" id="e-ageGroup" hidden></p>
+              <fieldset class="field field--full choice-field">
+                <legend><span data-i18n="reg.gender">Gender</span> <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choice-group">
+                  <label class="choice"><input type="radio" name="gender" value="male" required aria-describedby="e-gender"><span data-i18n="reg.gender.male">Male</span></label>
+                  <label class="choice"><input type="radio" name="gender" value="female" aria-describedby="e-gender"><span data-i18n="reg.gender.female">Female</span></label>
                 </div>
+                <p class="field-error" id="e-gender" hidden></p>
+              </fieldset>
+
+              <div class="field">
+                <label for="f-age"><span data-i18n="reg.age">Age group</span> <span class="req" aria-hidden="true">*</span></label>
+                <select id="f-age" name="ageGroup" required aria-describedby="e-ageGroup">
+                  <option value="" data-i18n="reg.select">Select</option>
+                  <option value="under18" data-i18n="reg.age.u18">Under 18</option>
+                  <option value="18-25">18–25</option>
+                  <option value="26-35">26–35</option>
+                  <option value="36-50">36–50</option>
+                  <option value="51-65">51–65</option>
+                  <option value="above65" data-i18n="reg.age.65plus">Above 65</option>
+                </select>
+                <p class="field-error" id="e-ageGroup" hidden></p>
               </div>
 
               <div class="field">
                 <label for="f-occupation"><span data-i18n="reg.occupation">Occupation</span> <span class="req" aria-hidden="true">*</span></label>
                 <select id="f-occupation" name="occupation" required aria-describedby="e-occupation">
-                  <option value="" data-i18n="reg.occ.choose">Select occupation</option>
+                  <option value="" data-i18n="reg.select">Select</option>
                   <option value="student" data-i18n="reg.occ.student">Student</option>
                   <option value="professional" data-i18n="reg.occ.professional">Working professional</option>
                   <option value="business" data-i18n="reg.occ.business">Business</option>
@@ -126,56 +115,42 @@
                 </select>
                 <p class="field-error" id="e-occupation" hidden></p>
               </div>
-            </fieldset>
 
-            <fieldset class="form-section">
-              <legend data-i18n="reg.section.contact">Contact</legend>
-
-              <div class="field">
+              <div class="field field--full">
                 <label for="f-phone"><span data-i18n="reg.whatsapp">WhatsApp number</span> <span class="req" aria-hidden="true">*</span></label>
                 <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="h-phone e-phone" placeholder="98765 43210">
-                <p class="field-hint" id="h-phone" data-i18n="reg.whatsapp.hint">10-digit mobile number. Outside India? Start with + and your country code.</p>
+                <p class="field-hint" id="h-phone" data-i18n="reg.whatsapp.hint">Outside India? Start with + and your country code.</p>
                 <p class="field-error" id="e-phone" hidden></p>
               </div>
 
-              <div class="field">
+              <div class="field field--full">
                 <label for="f-email"><span data-i18n="reg.email">Email</span> <span class="optional" data-i18n="reg.optional">(optional)</span></label>
                 <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="e-email" placeholder="name@example.com">
                 <p class="field-error" id="e-email" hidden></p>
               </div>
-            </fieldset>
 
-            <fieldset class="form-section">
-              <legend data-i18n="reg.section.address">Where you live</legend>
-
-              <div class="field">
+              <div class="field field--full">
                 <label for="f-address"><span data-i18n="reg.address">Address</span> <span class="req" aria-hidden="true">*</span></label>
-                <textarea id="f-address" name="address" rows="2" autocomplete="street-address" maxlength="200" required aria-describedby="e-address" placeholder="House no., street, area" data-i18n-placeholder="reg.address.ph"></textarea>
+                <input id="f-address" name="address" type="text" autocomplete="street-address" maxlength="200" required aria-describedby="e-address" placeholder="House no., street, area" data-i18n-placeholder="reg.address.ph">
                 <p class="field-error" id="e-address" hidden></p>
               </div>
 
-              <div class="field-row">
-                <div class="field">
-                  <label for="f-city"><span data-i18n="reg.city">City / Town</span> <span class="req" aria-hidden="true">*</span></label>
-                  <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="60" required aria-describedby="e-city" placeholder="e.g. Brahmapur" data-i18n-placeholder="reg.city.ph">
-                  <p class="field-error" id="e-city" hidden></p>
-                </div>
-
-                <div class="field">
-                  <label for="f-pin"><span data-i18n="reg.pin">PIN code</span> <span class="optional" data-i18n="reg.optional">(optional)</span></label>
-                  <input id="f-pin" name="pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" aria-describedby="e-pin" placeholder="760001">
-                  <p class="field-error" id="e-pin" hidden></p>
-                </div>
+              <div class="field">
+                <label for="f-city"><span data-i18n="reg.city">City / Town</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="60" required aria-describedby="e-city" placeholder="e.g. Brahmapur" data-i18n-placeholder="reg.city.ph">
+                <p class="field-error" id="e-city" hidden></p>
               </div>
-            </fieldset>
-
-            <fieldset class="form-section">
-              <legend data-i18n="reg.section.more">Almost done</legend>
 
               <div class="field">
+                <label for="f-pin"><span data-i18n="reg.pin">PIN code</span> <span class="optional" data-i18n="reg.optional">(optional)</span></label>
+                <input id="f-pin" name="pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" aria-describedby="e-pin" placeholder="760001">
+                <p class="field-error" id="e-pin" hidden></p>
+              </div>
+
+              <div class="field field--full">
                 <label for="f-heard"><span data-i18n="reg.heard">How did you hear about Gita Saar?</span> <span class="optional" data-i18n="reg.optional">(optional)</span></label>
                 <select id="f-heard" name="heardFrom" aria-describedby="e-heardFrom">
-                  <option value="" data-i18n="reg.heard.choose">Select an option</option>
+                  <option value="" data-i18n="reg.select">Select</option>
                   <option value="whatsapp">WhatsApp</option>
                   <option value="friend" data-i18n="reg.heard.friend">Friend or family</option>
                   <option value="temple" data-i18n="reg.heard.temple">ISKCON temple or devotee</option>
@@ -187,14 +162,14 @@
                 <p class="field-error" id="e-heardFrom" hidden></p>
               </div>
 
-              <div class="field">
+              <div class="field field--full">
                 <label class="consent">
                   <input id="f-consent" name="consent" type="checkbox" value="yes" required aria-describedby="e-consent">
                   <span><span data-i18n="reg.consent">I agree that ISKCON Brahmapur may contact me on WhatsApp about Gita Saar and follow-up programmes.</span> <span class="req" aria-hidden="true">*</span></span>
                 </label>
                 <p class="field-error" id="e-consent" hidden></p>
               </div>
-            </fieldset>
+            </div>
 
             <div class="hp-field" aria-hidden="true">
               <label for="f-website">Website</label>
@@ -203,7 +178,7 @@
 
             <button class="btn btn-saffron btn-lg btn-block" type="submit">
               <span class="btn-spinner" aria-hidden="true"></span>
-              <span data-submit-label data-i18n="reg.submit">Register &amp; join WhatsApp group</span>
+              <span data-submit-label data-i18n="reg.submit">Register and Join WhatsApp</span>
             </button>
             <p class="form-privacy" data-i18n="reg.privacyNote">Your details are used only by ISKCON Brahmapur and are never sold or shared.</p>
           </form>
@@ -231,7 +206,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/img/iskcon-brahmapur-mark.svg" alt="" width="44" height="44">
+        <img src="assets/img/iskcon-brahmapur-logo-96.png" alt="" width="44" height="44">
         <div>
           <p class="footer-name" data-i18n="brand">Gita Saar</p>
           <p class="footer-tagline" data-i18n="footer.tagline">A free online Bhagavad Gita course by ISKCON Brahmapur</p>

@@ -164,6 +164,7 @@
       remaining -= 1;
       if (remaining <= 0) {
         window.clearInterval(countdownTimer);
+        countdown.hidden = true;
         window.location.assign(url);
         return;
       }
@@ -187,7 +188,7 @@
       joinLink.href = url;
       startCountdown(url);
     }
-    success.scrollIntoView({ block: 'center' });
+    success.scrollIntoView({ block: 'start' });
     success.focus({ preventScroll: true });
   };
 

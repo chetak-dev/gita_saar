@@ -1314,7 +1314,8 @@ svg {
 }
 
 .success {
-  padding: 1rem 0;
+  padding: 0.25rem 0;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
   text-align: center;
 }
 
@@ -1323,16 +1324,16 @@ svg {
 }
 
 .success-icon {
-  width: 104px;
-  height: 65px;
-  margin: 0 auto 1rem;
+  width: 64px;
+  height: 40px;
+  margin: 0 auto 0.4rem;
 }
 
 .success h2 {
   margin: 0;
   color: var(--maroon-800);
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+  font-size: clamp(1.6rem, 4.5vw, 2.3rem);
   font-weight: 700;
   font-synthesis: none;
   line-height: 1.15;
@@ -1340,21 +1341,23 @@ svg {
 
 .success p {
   max-width: 34rem;
-  margin: 0.75rem auto 0;
+  margin: 0.6rem auto 0;
   color: var(--ink-muted);
 }
 
 .countdown {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  margin-top: 1.4rem;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
 }
 
 .countdown-ring {
   position: relative;
-  width: 96px;
-  height: 96px;
+  flex: none;
+  width: 60px;
+  height: 60px;
 }
 
 .countdown-ring svg {
@@ -1390,7 +1393,7 @@ svg {
   display: grid;
   place-items: center;
   color: #0b6e62;
-  font-size: 2.1rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1;
 }
@@ -1400,7 +1403,7 @@ svg {
 }
 
 .success .countdown-label {
-  margin-top: 0.5rem;
+  margin: 0;
   color: #0b6e62;
   font-weight: 600;
 }
@@ -1415,7 +1418,7 @@ svg {
 }
 
 .btn-whatsapp {
-  margin-top: 1.5rem;
+  margin-top: 1.1rem;
   background: #0b6e62;
   color: #fff;
   box-shadow: 0 12px 30px -12px rgba(11, 110, 98, 0.7);
@@ -1440,7 +1443,7 @@ svg {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
 }
 
 .btn-outline {

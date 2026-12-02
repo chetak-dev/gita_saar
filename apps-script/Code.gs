@@ -4,6 +4,8 @@
 const SHEET_REGISTRATIONS = 'Registrations';
 const SHEET_SETTINGS = 'Settings';
 const TEAM_SHEET_PROPERTY = 'TEAM_SPREADSHEET_ID';
+const TEAM_SPREADSHEET_NAME = 'Gita Saar Registrations 2k27';
+const ADMIN_SPREADSHEET_NAME = 'Admin Settings';
 
 const HEADERS = [
   'Timestamp', 'Full name', 'WhatsApp', 'WhatsApp chat link', 'Gender', 'Age group', 'Occupation',
@@ -85,13 +87,16 @@ function setup() {
 // so team members never get access to the Settings tab or this script.
 function createTeamSheet() {
   const properties = PropertiesService.getScriptProperties();
+  SpreadsheetApp.getActiveSpreadsheet().rename(ADMIN_SPREADSHEET_NAME);
   const existingId = properties.getProperty(TEAM_SHEET_PROPERTY);
   if (existingId) {
-    console.log('Team sheet already set up: ' + SpreadsheetApp.openById(existingId).getUrl());
+    const existing = SpreadsheetApp.openById(existingId);
+    existing.rename(TEAM_SPREADSHEET_NAME);
+    console.log('Team sheet already set up: ' + existing.getUrl());
     return;
   }
 
-  const team = SpreadsheetApp.create('Gita Saar – Registrations (team)');
+  const team = SpreadsheetApp.create(TEAM_SPREADSHEET_NAME);
   team.setSpreadsheetTimeZone('Asia/Kolkata');
   const sheet = team.getSheets()[0].setName(SHEET_REGISTRATIONS);
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');

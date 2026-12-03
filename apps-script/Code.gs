@@ -22,10 +22,10 @@ const PROTECTION_NOTE = 'Filled in by the website';
 
 const HEADERS = [
   'Registration no.', 'Timestamp', 'Full name', 'WhatsApp', 'WhatsApp chat link', 'Email', 'Gender', 'Age group',
-  'Occupation', 'Address', 'City / Town', 'PIN code', 'Heard about us', 'Page language',
+  'Occupation', 'Address', 'Heard about us', 'Page language',
   'Follow-up status', 'Follow-up notes',
 ];
-const COL = { number: 0, name: 2, phone: 3, email: 5, lang: 13 };
+const COL = { number: 0, name: 2, phone: 3, email: 5, lang: 11 };
 
 const OPTIONS = {
   gender: { male: 'Male', female: 'Female' },
@@ -290,6 +290,7 @@ function getOrCreateTab_(spreadsheet, name) {
 // Also refreshes the header of a sheet that has no registrations yet.
 function ensureHeaders_(sheet) {
   if (sheet.getLastRow() > 1) return;
+  if (sheet.getLastColumn() > 0) sheet.getRange(1, 1, 1, sheet.getLastColumn()).clearContent();
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
   sheet.setFrozenRows(1);
 }
@@ -316,11 +317,15 @@ function copyMissingRows_(from, to) {
 
 // The team may edit only the follow-up columns; everything the website filled in stays as submitted.
 function protectWebsiteColumns_(sheet) {
-  const alreadyProtected = sheet.getProtections(SpreadsheetApp.ProtectionType.RANGE)
-    .some(function (protection) { return protection.getDescription() === PROTECTION_NOTE; });
-  if (alreadyProtected) return;
   const lastDataColumn = String.fromCharCode(64 + HEADERS.length - 2);
-  const protection = sheet.getRange('A:' + lastDataColumn).protect().setDescription(PROTECTION_NOTE);
+  const range = sheet.getRange('A:' + lastDataColumn);
+  const existing = sheet.getProtections(SpreadsheetApp.ProtectionType.RANGE)
+    .filter(function (protection) { return protection.getDescription() === PROTECTION_NOTE; })[0];
+  if (existing) {
+    existing.setRange(range);
+    return;
+  }
+  const protection = range.protect().setDescription(PROTECTION_NOTE);
   protection.removeEditors(protection.getEditors());
   if (protection.canDomainEdit()) protection.setDomainEdit(false);
 }
@@ -337,8 +342,6 @@ function validate_(params) {
     phone: normalizePhone_(params.phone),
     email: text('email').toLowerCase(),
     address: text('address'),
-    city: text('city'),
-    pin: text('pin'),
     heardFrom: text('heardFrom'),
     lang: hasOption_('lang', text('lang')) ? text('lang') : 'en',
   };
@@ -351,9 +354,7 @@ function validate_(params) {
   if (!data.phone) errors.push('phone');
   if (data.email.length > 120 || !EMAIL_PATTERN.test(data.email)) errors.push('email');
   if (data.address.length < 3 || data.address.length > 200) errors.push('address');
-  if (data.city.length < 2 || data.city.length > 60) errors.push('city');
-  if (data.pin && !/^[1-9]\d{5}$/.test(data.pin)) errors.push('pin');
-  if (data.heardFrom && !hasOption_('heardFrom', data.heardFrom)) errors.push('heardFrom');
+  if (!hasOption_('heardFrom', data.heardFrom)) errors.push('heardFrom');
   return { data: data, errors: errors };
 }
 
@@ -397,9 +398,7 @@ function toRow_(number, data) {
     OPTIONS.ageGroup[data.ageGroup],
     OPTIONS.occupation[data.occupation],
     data.address,
-    data.city,
-    data.pin,
-    data.heardFrom ? OPTIONS.heardFrom[data.heardFrom] : '',
+    OPTIONS.heardFrom[data.heardFrom],
     OPTIONS.lang[data.lang],
     '',
     '',

@@ -1165,12 +1165,6 @@ svg {
   color: #b42318;
 }
 
-.optional {
-  color: var(--ink-muted);
-  font-size: 0.9em;
-  font-weight: 400;
-}
-
 .form-card input[type="text"],
 .form-card input[type="tel"],
 .form-card input[type="email"],
@@ -1634,21 +1628,14 @@ html:lang(or) .success h2 {
     font-size: 1rem;
   }
 
-  /* On phones the buttons come before the facts so both are visible without scrolling. */
-  .hero-actions {
-    order: 1;
+  .facts {
     margin-top: 1.1rem;
     gap: 0.6rem;
   }
 
-  .facts {
-    order: 2;
-    margin-top: 1.5rem;
+  .hero-actions {
+    margin-top: 1rem;
     gap: 0.6rem;
-  }
-
-  .verse {
-    order: 3;
   }
 
   .fact {

@@ -129,25 +129,13 @@
 
               <div class="field field--full">
                 <label for="f-address"><span data-i18n="reg.address">Address</span> <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-address" name="address" type="text" autocomplete="street-address" maxlength="200" required aria-describedby="e-address" placeholder="House no., street, area" data-i18n-placeholder="reg.address.ph">
+                <input id="f-address" name="address" type="text" autocomplete="street-address" maxlength="200" required aria-describedby="e-address" placeholder="House no., street, area, city" data-i18n-placeholder="reg.address.ph">
                 <p class="field-error" id="e-address" hidden></p>
               </div>
 
-              <div class="field">
-                <label for="f-city"><span data-i18n="reg.city">City / Town</span> <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="60" required aria-describedby="e-city" placeholder="e.g. Brahmapur" data-i18n-placeholder="reg.city.ph">
-                <p class="field-error" id="e-city" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="f-pin"><span data-i18n="reg.pin">PIN code</span> <span class="optional" data-i18n="reg.optional">(optional)</span></label>
-                <input id="f-pin" name="pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" aria-describedby="e-pin" placeholder="760001">
-                <p class="field-error" id="e-pin" hidden></p>
-              </div>
-
               <div class="field field--full">
-                <label for="f-heard"><span data-i18n="reg.heard">How did you hear about Gita Saar?</span> <span class="optional" data-i18n="reg.optional">(optional)</span></label>
-                <select id="f-heard" name="heardFrom" aria-describedby="e-heardFrom">
+                <label for="f-heard"><span data-i18n="reg.heard">How did you hear about Gita Saar?</span> <span class="req" aria-hidden="true">*</span></label>
+                <select id="f-heard" name="heardFrom" required aria-describedby="e-heardFrom">
                   <option value="" data-i18n="reg.select">Select</option>
                   <option value="whatsapp">WhatsApp</option>
                   <option value="friend" data-i18n="reg.heard.friend">Friend or family</option>

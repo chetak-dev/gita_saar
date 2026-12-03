@@ -22,11 +22,10 @@
 
   // Keep in sync with EMAIL_PATTERN in apps-script/Code.gs.
   const EMAIL_PATTERN = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
-  const PIN_PATTERN = /^[1-9]\d{5}$/;
   const WHATSAPP_GROUP_PATTERN = /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+(\?[\w=&-]*)?$/;
   const REDIRECT_SECONDS = 5;
   const REQUEST_TIMEOUT_MS = 20000;
-  const SHARED_FAMILY_FIELDS = ['address', 'city', 'pin', 'heardFrom'];
+  const SHARED_FAMILY_FIELDS = ['address', 'heardFrom'];
   const isLocalPreview = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
   const endpoint = String((window.GITA_SAAR_CONFIG || {}).registrationEndpoint || '').trim();
   let countdownTimer = null;
@@ -57,17 +56,14 @@
     phone: () => (normalizePhone(value('phone')) ? null : 'err.phone'),
     email: () => (EMAIL_PATTERN.test(value('email')) ? null : 'err.email'),
     address: () => (value('address').length >= 3 ? null : 'err.required'),
-    city: () => (value('city').length >= 2 ? null : 'err.required'),
-    pin: () => (!value('pin') || PIN_PATTERN.test(value('pin')) ? null : 'err.pin'),
+    heardFrom: () => (value('heardFrom') ? null : 'err.choose'),
   };
 
   const serverErrorKeys = {
     name: 'err.name',
     phone: 'err.phone',
     email: 'err.email',
-    pin: 'err.pin',
     address: 'err.required',
-    city: 'err.required',
     gender: 'err.choose',
     ageGroup: 'err.choose',
     occupation: 'err.choose',
@@ -126,8 +122,6 @@
     phone: normalizePhone(value('phone')),
     email: value('email'),
     address: value('address'),
-    city: value('city'),
-    pin: value('pin'),
     heardFrom: value('heardFrom'),
     lang: getLang(),
     website: form.elements.website.value,

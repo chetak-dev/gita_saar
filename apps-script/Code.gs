@@ -18,7 +18,6 @@ const CONTACTS = [
 const SHEET_BACKUP = 'All registrations (backup)';
 const SHEET_TEAM = 'Registrations';
 const TEAM_SHEET_PROPERTY = 'TEAM_SPREADSHEET_ID';
-const NEXT_NUMBER_PROPERTY = 'NEXT_REGISTRATION_NUMBER';
 const TEAM_COPIED_PROPERTY = 'TEAM_COPIED_UP_TO_ROW';
 const RECEIPTS_SENT_PROPERTY = 'RECEIPTS_SENT_UP_TO_ROW';
 const BACKGROUND_JOB = 'processNewRegistrations';
@@ -26,10 +25,10 @@ const RECEIPTS_PER_RUN = 20;
 const PROTECTION_NOTE = 'Filled in by the website';
 
 const HEADERS = [
-  'Registration no.', 'Timestamp', 'Full name', 'WhatsApp', 'Email', 'Gender', 'Age group',
+  'Timestamp', 'Full name', 'WhatsApp', 'Email', 'Gender', 'Age group',
   'Occupation', 'Address', 'Heard about us',
 ];
-const COL = { number: 0, name: 2, phone: 3, email: 4 };
+const COL = { name: 1, phone: 2, email: 3 };
 
 const OPTIONS = {
   gender: { male: 'Male', female: 'Female' },
@@ -54,7 +53,6 @@ const RECEIPT_TEXT = {
   subject: 'Your Gita Saar registration is confirmed',
   greeting: 'Hare Krishna, {name}!',
   intro: 'Your registration for Gita Saar is confirmed. Please keep this email as your receipt.',
-  number: 'Registration no.',
   whatsapp: 'WhatsApp number',
   course: 'Course',
   courseValue: 'Bhagavad Gita, 18 chapters in 18 days · Online · in Odia',
@@ -84,12 +82,12 @@ function doPost(e) {
       const backup = getBackupSheet_();
       const taken = takenField_(backup, result.data);
       if (taken) return json_({ ok: false, error: 'duplicate', field: taken });
-      row = toRow_(nextRegistrationNumber_(), result.data);
+      row = toRow_(result.data);
       backup.appendRow(row);
     } finally {
       lock.releaseLock();
     }
-    return json_({ ok: true, registrationNo: row[COL.number], whatsappUrl: whatsappUrl_() });
+    return json_({ ok: true, whatsappUrl: whatsappUrl_() });
   } catch (error) {
     console.error(error);
     return json_({ ok: false, error: 'server' });
@@ -182,7 +180,7 @@ function sendReceipts_(backup) {
       try {
         MailApp.sendEmail(receiptEmail_(rows[i]));
       } catch (error) {
-        console.error('Receipt not sent for ' + rows[i][COL.number] + ': ' + error);
+        console.error('Receipt not sent to ' + rows[i][COL.email] + ': ' + error);
       }
       properties.setProperty(RECEIPTS_SENT_PROPERTY, String(sentUpTo + i + 1));
     }
@@ -193,10 +191,8 @@ function sendReceipts_(backup) {
 
 function receiptEmail_(row) {
   const text = RECEIPT_TEXT;
-  const number = plain_(row[COL.number]);
   const greeting = text.greeting.replace('{name}', plain_(row[COL.name]));
   const details = [
-    [text.number, number],
     [text.whatsapp, plain_(row[COL.phone])],
     [text.course, text.courseValue],
     [text.starts, text.startsValue],
@@ -232,18 +228,11 @@ function receiptEmail_(row) {
 
   return {
     to: plain_(row[COL.email]),
-    subject: text.subject + ' (' + number + ')',
+    subject: text.subject,
     name: 'Gita Saar · ISKCON Brahmapur',
     body: body,
     htmlBody: htmlBody,
   };
-}
-
-function nextRegistrationNumber_() {
-  const properties = PropertiesService.getScriptProperties();
-  const next = Number(properties.getProperty(NEXT_NUMBER_PROPERTY)) || 1;
-  properties.setProperty(NEXT_NUMBER_PROPERTY, String(next + 1));
-  return 'GS-' + String(next).padStart(4, '0');
 }
 
 function whatsappUrl_() {
@@ -290,8 +279,8 @@ function plain_(cell) {
 
 function copyMissingRows_(from, to) {
   const existing = {};
-  rowsOf_(to).forEach(function (row) { existing[plain_(row[COL.number])] = true; });
-  const missing = rowsOf_(from).filter(function (row) { return !existing[plain_(row[COL.number])]; });
+  rowsOf_(to).forEach(function (row) { existing[plain_(row[COL.phone])] = true; });
+  const missing = rowsOf_(from).filter(function (row) { return !existing[plain_(row[COL.phone])]; });
   if (missing.length) {
     to.getRange(to.getLastRow() + 1, 1, missing.length, HEADERS.length)
       .setValues(missing.map(function (row) { return row.map(safeCell_); }));
@@ -368,9 +357,8 @@ function takenField_(sheet, data) {
   return null;
 }
 
-function toRow_(number, data) {
+function toRow_(data) {
   const row = [
-    number,
     new Date(),
     data.name,
     data.phone,

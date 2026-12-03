@@ -11,7 +11,6 @@
   const success = document.querySelector('[data-success]');
   const successText = success.querySelector('[data-success-text]');
   const receipt = success.querySelector('[data-success-receipt]');
-  const receiptNumber = success.querySelector('[data-success-number]');
   const receiptEmail = success.querySelector('[data-success-email]');
   const joinLink = success.querySelector('[data-success-join]');
   const manualNote = success.querySelector('[data-success-manual]');
@@ -178,8 +177,7 @@
     form.hidden = true;
     success.hidden = false;
     setText(successText, url ? 'ok.text' : 'ok.noLink');
-    receipt.hidden = !result.registrationNo;
-    receiptNumber.textContent = result.registrationNo || '';
+    receipt.hidden = Boolean(result.demo);
     receiptEmail.textContent = value('email');
     joinLink.hidden = !url;
     manualNote.hidden = !url;

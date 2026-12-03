@@ -8,6 +8,11 @@ const WHATSAPP_GROUP_LINK = 'https://chat.whatsapp.com/PASTE-INVITE-CODE-HERE';
 const REGISTRATION_OPEN = true;
 const ADMIN_SPREADSHEET_NAME = 'Admin Settings';
 const TEAM_SPREADSHEET_NAME = 'Gita Saar Registrations 2k27';
+// Shown in the confirmation email. Use 10-digit Indian mobile numbers.
+const CONTACTS = [
+  { name: 'Manikishore Das', phone: '8093038107' },
+  { name: 'Sadhu Nitai Das', phone: '7978678028' },
+];
 // ==================================================================
 
 const SHEET_BACKUP = 'All registrations (backup)';
@@ -60,6 +65,7 @@ const RECEIPT_TEXT = {
     startsValue: '18 January 2027',
     next: 'The class link and daily timing will be shared in the WhatsApp group.',
     join: 'Join the WhatsApp group',
+    contact: 'Questions? Call or WhatsApp:',
     signature: 'ISKCON Brahmapur',
   },
   hi: {
@@ -74,6 +80,7 @@ const RECEIPT_TEXT = {
     startsValue: '18 जनवरी 2027',
     next: 'कक्षा का लिंक और रोज़ का समय व्हाट्सऐप समूह में बताया जाएगा।',
     join: 'व्हाट्सऐप समूह से जुड़ें',
+    contact: 'कोई प्रश्न? कॉल या व्हाट्सऐप करें:',
     signature: 'इस्कॉन ब्रह्मपुर',
   },
   or: {
@@ -88,6 +95,7 @@ const RECEIPT_TEXT = {
     startsValue: '18 ଜାନୁଆରୀ 2027',
     next: 'କ୍ଲାସ ଲିଙ୍କ ଓ ଦୈନିକ ସମୟ ହ୍ୱାଟସଆପ ଗ୍ରୁପରେ ଜଣାଇ ଦିଆଯିବ।',
     join: 'ହ୍ୱାଟସଆପ ଗ୍ରୁପରେ ଯୋଗ ଦିଅନ୍ତୁ',
+    contact: 'କିଛି ପ୍ରଶ୍ନ? କଲ୍ କିମ୍ବା ହ୍ୱାଟସଆପ କରନ୍ତୁ:',
     signature: 'ଇସ୍କନ୍ ବ୍ରହ୍ମପୁର',
   },
 };
@@ -229,6 +237,10 @@ function receiptEmail_(row) {
     [text.starts, text.startsValue],
   ];
   const link = whatsappUrl_();
+  const contacts = CONTACTS.map(function (c) {
+    const digits = String(c.phone).replace(/\D/g, '').slice(-10);
+    return { name: c.name, digits: digits, display: '+91 ' + digits.slice(0, 5) + ' ' + digits.slice(5) };
+  }).filter(function (c) { return /^[6-9]\d{9}$/.test(c.digits); });
 
   const htmlRows = details.map(function (pair) {
     return '<tr><td style="padding:6px 16px 6px 0;color:#666">' + escapeHtml_(pair[0]) + '</td>' +
@@ -241,10 +253,16 @@ function receiptEmail_(row) {
     '<p>' + escapeHtml_(text.next) + '</p>' +
     (link ? '<p><a href="' + escapeHtml_(link) + '" style="display:inline-block;background:#25d366;color:#fff;' +
       'padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:700">' + escapeHtml_(text.join) + '</a></p>' : '') +
+    (contacts.length ? '<p style="margin-top:20px">' + escapeHtml_(text.contact) + '<br>' + contacts.map(function (c) {
+      return escapeHtml_(c.name) + ': <a href="tel:+91' + c.digits + '">' + escapeHtml_(c.display) + '</a> · ' +
+        '<a href="https://wa.me/91' + c.digits + '">WhatsApp</a>';
+    }).join('<br>') + '</p>' : '') +
     '<p style="margin-top:20px">' + escapeHtml_(text.signature) + '</p></div>';
   const body = [greeting, '', text.intro, '']
     .concat(details.map(function (pair) { return pair[0] + ': ' + pair[1]; }))
-    .concat(['', text.next].concat(link ? [text.join + ': ' + link] : []).concat(['', text.signature]))
+    .concat(['', text.next].concat(link ? [text.join + ': ' + link] : []))
+    .concat(contacts.length ? [''].concat([text.contact], contacts.map(function (c) { return c.name + ': ' + c.display; })) : [])
+    .concat(['', text.signature])
     .join('\n');
 
   return {

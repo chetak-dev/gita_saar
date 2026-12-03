@@ -1193,6 +1193,103 @@ svg {
   font-size: 0.85rem;
 }
 
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  width: 100%;
+}
+
+.footer-contact-title {
+  margin: 0;
+  color: var(--gold-200);
+  font-weight: 600;
+}
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.5rem 0.55rem 0.5rem 1rem;
+  border: 1px solid rgba(246, 223, 160, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.contact-name {
+  color: var(--text-on-dark);
+  font-weight: 600;
+}
+
+.contact-phone {
+  color: var(--gold-300);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.contact-phone:hover {
+  text-decoration: underline;
+}
+
+.contact-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 34px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #053b1f;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-wa:hover {
+  background: #3ee07a;
+}
+
+.contact-wa svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 560px) {
+  .contact-list,
+  .contact {
+    width: 100%;
+  }
+
+  .contact {
+    border-radius: 16px;
+  }
+
+  .contact-name {
+    flex-basis: 100%;
+  }
+
+  .contact-wa {
+    margin-left: auto;
+  }
+}
+
 /* ---------- Registration page ---------- */
 
 .reg-hero {

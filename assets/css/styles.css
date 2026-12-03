@@ -431,7 +431,7 @@ svg {
   z-index: -2;
   width: var(--size);
   height: var(--size);
-  background: repeating-conic-gradient(from 0deg, rgba(246, 223, 160, 0.09) 0deg 2deg, transparent 2deg 7.5deg);
+  background: repeating-conic-gradient(from 0deg, rgba(246, 223, 160, 0.05) 0deg 2deg, transparent 2deg 7.5deg);
   -webkit-mask-image: radial-gradient(circle, #000 12%, rgba(0, 0, 0, 0.55) 32%, transparent 62%);
   mask-image: radial-gradient(circle, #000 12%, rgba(0, 0, 0, 0.55) 32%, transparent 62%);
   transform: translate(-50%, -50%);
@@ -447,7 +447,7 @@ svg {
   width: var(--size);
   height: var(--size);
   color: var(--gold-300);
-  opacity: 0.22;
+  opacity: 0.1;
   transform: translate(-50%, -50%);
   animation: spin 200s linear infinite reverse;
 }
@@ -492,6 +492,12 @@ svg {
   margin: 1.25rem 0 0;
   color: var(--muted-on-dark);
   font-size: clamp(1.05rem, 2.1vw, 1.25rem);
+}
+
+.presenter,
+.hero-subtitle,
+.hero-tagline {
+  text-shadow: 0 1px 2px rgba(7, 13, 36, 0.9), 0 0 14px rgba(7, 13, 36, 0.85);
 }
 
 .hero-tagline,

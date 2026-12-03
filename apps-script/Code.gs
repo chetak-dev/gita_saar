@@ -1,6 +1,6 @@
 // Gita Saar registration backend: Google Apps Script bound to the private "Admin Settings" spreadsheet.
 // One-time setup: run setup(), then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
-// setup() also starts a 1-minute background job that copies new rows to the team sheet and emails receipts.
+// setup() also starts an hourly safety job; normally the website asks for processing right after each registration.
 
 // ========================= ADMIN SETTINGS =========================
 // After any change here: Save, then Deploy > Manage deployments > ✏️ > Version: New version > Deploy.
@@ -23,6 +23,7 @@ const RECEIPTS_SENT_PROPERTY = 'RECEIPTS_SENT_UP_TO_ROW';
 const BACKGROUND_JOB = 'processNewRegistrations';
 const RECEIPTS_PER_RUN = 20;
 const PROTECTION_NOTE = 'Filled in by the website';
+const TIMESTAMP_FORMAT = 'dd/mm/yyyy hh:mm:ss';
 
 const HEADERS = [
   'Timestamp', 'Full name', 'WhatsApp', 'Email', 'Gender', 'Age group',
@@ -67,6 +68,11 @@ const RECEIPT_TEXT = {
 function doPost(e) {
   try {
     const params = (e && e.parameter) || {};
+    // Sent by the website after a successful registration: copy to the team sheet and email the receipt.
+    if (params.action === 'process') {
+      processNewRegistrations();
+      return json_({ ok: true });
+    }
     // Hidden honeypot field: humans never fill it, bots usually do.
     if (params.website) return json_({ ok: true, whatsappUrl: null });
     if (!REGISTRATION_OPEN) return json_({ ok: false, error: 'closed' });
@@ -74,7 +80,7 @@ function doPost(e) {
     const result = validate_(params);
     if (result.errors.length) return json_({ ok: false, error: 'validation', fields: result.errors });
 
-    // Only the private backup is written here; the background job copies rows to the team sheet.
+    // Only the private backup is written here; processNewRegistrations copies rows to the team sheet.
     const lock = LockService.getScriptLock();
     lock.waitLock(20000);
     let row;
@@ -117,12 +123,14 @@ function setup() {
       team = SpreadsheetApp.openById(teamId);
     } else {
       team = SpreadsheetApp.create(TEAM_SPREADSHEET_NAME);
-      team.setSpreadsheetTimeZone('Asia/Kolkata');
       team.getSheets()[0].setName(SHEET_TEAM);
       properties.setProperty(TEAM_SHEET_PROPERTY, team.getId());
     }
+    team.setSpreadsheetTimeZone('Asia/Kolkata');
     team.rename(TEAM_SPREADSHEET_NAME);
     const teamSheet = getOrCreateTab_(team, SHEET_TEAM);
+    formatTimestamps_(backup);
+    formatTimestamps_(teamSheet);
     copyMissingRows_(backup, teamSheet);
     properties.setProperty(TEAM_COPIED_PROPERTY, String(backup.getLastRow()));
     if (!properties.getProperty(RECEIPTS_SENT_PROPERTY)) {
@@ -133,13 +141,16 @@ function setup() {
     lock.releaseLock();
   }
 
-  const hasJob = ScriptApp.getProjectTriggers()
-    .some(function (trigger) { return trigger.getHandlerFunction() === BACKGROUND_JOB; });
-  if (!hasJob) ScriptApp.newTrigger(BACKGROUND_JOB).timeBased().everyMinutes(1).create();
+  // Replace any older schedule (e.g. every minute) with one hourly safety run.
+  ScriptApp.getProjectTriggers()
+    .filter(function (trigger) { return trigger.getHandlerFunction() === BACKGROUND_JOB; })
+    .forEach(function (trigger) { ScriptApp.deleteTrigger(trigger); });
+  ScriptApp.newTrigger(BACKGROUND_JOB).timeBased().everyHours(1).create();
   console.log('Share ONLY this sheet with your team: ' + team.getUrl());
 }
 
-// Background job (every minute): copy new registrations to the team sheet, then email receipts.
+// Runs right after each registration (requested by the website) and hourly as a safety net:
+// copies new registrations to the team sheet, then emails receipts.
 function processNewRegistrations() {
   const backup = getBackupSheet_();
   const lock = LockService.getScriptLock();
@@ -265,6 +276,12 @@ function ensureHeaders_(sheet) {
   if (sheet.getLastColumn() > 0) sheet.getRange(1, 1, 1, sheet.getLastColumn()).clearContent();
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
   sheet.setFrozenRows(1);
+  formatTimestamps_(sheet);
+}
+
+// Same date-time format in both sheets, so the team sheet shows the timestamp exactly as the backup.
+function formatTimestamps_(sheet) {
+  sheet.getRange('A2:A').setNumberFormat(TIMESTAMP_FORMAT);
 }
 
 function rowsOf_(sheet) {

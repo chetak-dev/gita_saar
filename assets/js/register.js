@@ -194,6 +194,10 @@
   const handleResult = (result) => {
     if (result && result.ok) {
       showSuccess(result);
+      // Copies the new row to the team sheet and sends the receipt; keepalive lets it finish during the WhatsApp redirect.
+      if (endpoint && !result.demo) {
+        fetch(endpoint, { method: 'POST', body: new URLSearchParams({ action: 'process' }), keepalive: true }).catch(() => {});
+      }
       return;
     }
     if (result && result.error === 'duplicate' && ['phone', 'email'].includes(result.field)) {

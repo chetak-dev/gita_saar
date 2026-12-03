@@ -11,7 +11,6 @@ const TEAM_SPREADSHEET_NAME = 'Gita Saar Registrations 2k27';
 
 const SHEET_BACKUP = 'All registrations (backup)';
 const SHEET_TEAM = 'Registrations';
-const LEGACY_TABS = ['Registrations', 'Registrations (moved to team sheet)'];
 const TEAM_SHEET_PROPERTY = 'TEAM_SPREADSHEET_ID';
 const PROTECTION_NOTE = 'Filled in by the website';
 
@@ -83,9 +82,6 @@ function setup() {
   admin.rename(ADMIN_SPREADSHEET_NAME);
   const backup = getBackupSheet_();
 
-  const oldSettings = admin.getSheetByName('Settings');
-  if (oldSettings) oldSettings.setName('Settings (old, now in Code.gs)');
-
   const properties = PropertiesService.getScriptProperties();
   const teamId = properties.getProperty(TEAM_SHEET_PROPERTY);
   let team;
@@ -115,8 +111,9 @@ function getBackupSheet_() {
   const admin = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = admin.getSheetByName(SHEET_BACKUP);
   if (!sheet) {
-    const legacy = LEGACY_TABS.map(function (name) { return admin.getSheetByName(name); }).filter(Boolean)[0];
-    sheet = legacy ? legacy.setName(SHEET_BACKUP) : admin.insertSheet(SHEET_BACKUP);
+    const tabs = admin.getSheets();
+    const blankFirstTab = tabs.length === 1 && tabs[0].getLastRow() === 0 ? tabs[0] : null;
+    sheet = blankFirstTab ? blankFirstTab.setName(SHEET_BACKUP) : admin.insertSheet(SHEET_BACKUP);
   }
   ensureHeaders_(sheet);
   return sheet;

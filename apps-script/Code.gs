@@ -1,11 +1,19 @@
-// Gita Saar registration backend: Google Apps Script bound to the registrations Google Sheet.
+// Gita Saar registration backend: Google Apps Script bound to the private "Admin Settings" spreadsheet.
 // One-time setup: run setup(), then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
 
-const SHEET_REGISTRATIONS = 'Registrations';
-const SHEET_SETTINGS = 'Settings';
-const TEAM_SHEET_PROPERTY = 'TEAM_SPREADSHEET_ID';
-const TEAM_SPREADSHEET_NAME = 'Gita Saar Registrations 2k27';
+// ========================= ADMIN SETTINGS =========================
+// After any change here: Save, then Deploy > Manage deployments > ✏️ > Version: New version > Deploy.
+const WHATSAPP_GROUP_LINK = 'https://chat.whatsapp.com/PASTE-INVITE-CODE-HERE';
+const REGISTRATION_OPEN = true;
 const ADMIN_SPREADSHEET_NAME = 'Admin Settings';
+const TEAM_SPREADSHEET_NAME = 'Gita Saar Registrations 2k27';
+// ==================================================================
+
+const SHEET_BACKUP = 'All registrations (backup)';
+const SHEET_TEAM = 'Registrations';
+const LEGACY_TABS = ['Registrations', 'Registrations (moved to team sheet)'];
+const TEAM_SHEET_PROPERTY = 'TEAM_SPREADSHEET_ID';
+const PROTECTION_NOTE = 'Filled in by the website';
 
 const HEADERS = [
   'Timestamp', 'Full name', 'WhatsApp', 'WhatsApp chat link', 'Gender', 'Age group', 'Occupation',
@@ -36,9 +44,7 @@ function doPost(e) {
     const params = (e && e.parameter) || {};
     // Hidden honeypot field: humans never fill it, bots usually do.
     if (params.website) return json_({ ok: true, whatsappUrl: null });
-
-    const settings = readSettings_();
-    if (!settings.open) return json_({ ok: false, error: 'closed' });
+    if (!REGISTRATION_OPEN) return json_({ ok: false, error: 'closed' });
 
     const result = validate_(params);
     if (result.errors.length) return json_({ ok: false, error: 'validation', fields: result.errors });
@@ -47,13 +53,17 @@ function doPost(e) {
     lock.waitLock(20000);
     let duplicate = false;
     try {
-      const sheet = getRegistrationsSheet_();
-      duplicate = isDuplicate_(sheet, result.data);
-      if (!duplicate) sheet.appendRow(toRow_(result.data));
+      const backup = getBackupSheet_();
+      duplicate = isDuplicate_(backup, result.data);
+      if (!duplicate) {
+        const row = toRow_(result.data);
+        backup.appendRow(row);
+        appendToTeamSheet_(row);
+      }
     } finally {
       lock.releaseLock();
     }
-    return json_({ ok: true, duplicate: duplicate, whatsappUrl: settings.whatsappUrl });
+    return json_({ ok: true, duplicate: duplicate, whatsappUrl: whatsappUrl_() });
   } catch (error) {
     console.error(error);
     return json_({ ok: false, error: 'server' });
@@ -62,89 +72,107 @@ function doPost(e) {
 
 // Open the web app URL in a browser to check the deployment: it should show {"ok":true,...}.
 function doGet() {
-  return json_({ ok: true, open: readSettings_().open });
+  return json_({ ok: true, open: REGISTRATION_OPEN });
 }
 
+// Safe to run again at any time: it creates what is missing, merges both sheets and
+// copies back into the team sheet any registration that was deleted there by mistake.
 function setup() {
-  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-  spreadsheet.setSpreadsheetTimeZone('Asia/Kolkata');
-  getRegistrationsSheet_();
+  const admin = SpreadsheetApp.getActiveSpreadsheet();
+  admin.setSpreadsheetTimeZone('Asia/Kolkata');
+  admin.rename(ADMIN_SPREADSHEET_NAME);
+  const backup = getBackupSheet_();
 
-  if (!spreadsheet.getSheetByName(SHEET_SETTINGS)) {
-    const settings = spreadsheet.insertSheet(SHEET_SETTINGS);
-    settings.getRange(1, 1, 3, 2).setValues([
-      ['Setting', 'Value'],
-      ['whatsapp_group_link', 'https://chat.whatsapp.com/PASTE-INVITE-CODE-HERE'],
-      ['registration_open', true],
-    ]);
-    settings.getRange(1, 1, 1, 2).setFontWeight('bold');
-    settings.setColumnWidth(1, 220);
-    settings.setColumnWidth(2, 420);
-  }
-}
+  const oldSettings = admin.getSheetByName('Settings');
+  if (oldSettings) oldSettings.setName('Settings (old, now in Code.gs)');
 
-// Run once to keep registrations in a separate spreadsheet you can share with your team,
-// so team members never get access to the Settings tab or this script.
-function createTeamSheet() {
   const properties = PropertiesService.getScriptProperties();
-  SpreadsheetApp.getActiveSpreadsheet().rename(ADMIN_SPREADSHEET_NAME);
-  const existingId = properties.getProperty(TEAM_SHEET_PROPERTY);
-  if (existingId) {
-    const existing = SpreadsheetApp.openById(existingId);
-    existing.rename(TEAM_SPREADSHEET_NAME);
-    console.log('Team sheet already set up: ' + existing.getUrl());
-    return;
+  const teamId = properties.getProperty(TEAM_SHEET_PROPERTY);
+  let team;
+  if (teamId) {
+    team = SpreadsheetApp.openById(teamId);
+    copyMissingRows_(getOrCreateTab_(team, SHEET_TEAM), backup);
+  } else {
+    team = SpreadsheetApp.create(TEAM_SPREADSHEET_NAME);
+    team.setSpreadsheetTimeZone('Asia/Kolkata');
+    team.getSheets()[0].setName(SHEET_TEAM);
+    properties.setProperty(TEAM_SHEET_PROPERTY, team.getId());
   }
-
-  const team = SpreadsheetApp.create(TEAM_SPREADSHEET_NAME);
-  team.setSpreadsheetTimeZone('Asia/Kolkata');
-  const sheet = team.getSheets()[0].setName(SHEET_REGISTRATIONS);
-  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
-  sheet.setFrozenRows(1);
-
-  const local = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_REGISTRATIONS);
-  if (local && local.getLastRow() > 1) {
-    const rows = local.getRange(2, 1, local.getLastRow() - 1, HEADERS.length).getValues();
-    sheet.getRange(2, 1, rows.length, HEADERS.length).setValues(rows.map(function (row) { return row.map(safeCell_); }));
-  }
-  if (local) local.setName(SHEET_REGISTRATIONS + ' (moved to team sheet)');
-
-  // The team may edit only the follow-up columns; everything the website filled in stays as submitted.
-  const lastDataColumn = String.fromCharCode(64 + HEADERS.length - 2);
-  const protection = sheet.getRange('A:' + lastDataColumn).protect().setDescription('Filled in by the website');
-  protection.removeEditors(protection.getEditors());
-  if (protection.canDomainEdit()) protection.setDomainEdit(false);
-
-  properties.setProperty(TEAM_SHEET_PROPERTY, team.getId());
-  console.log('Share this sheet with your team: ' + team.getUrl());
+  team.rename(TEAM_SPREADSHEET_NAME);
+  const teamSheet = getOrCreateTab_(team, SHEET_TEAM);
+  copyMissingRows_(backup, teamSheet);
+  protectWebsiteColumns_(teamSheet);
+  console.log('Share ONLY this sheet with your team: ' + team.getUrl());
 }
 
-function getRegistrationsSheet_() {
-  const teamId = PropertiesService.getScriptProperties().getProperty(TEAM_SHEET_PROPERTY);
-  const spreadsheet = teamId ? SpreadsheetApp.openById(teamId) : SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = spreadsheet.getSheetByName(SHEET_REGISTRATIONS);
+function whatsappUrl_() {
+  const link = String(WHATSAPP_GROUP_LINK).trim();
+  return WHATSAPP_GROUP_PATTERN.test(link) ? link : null;
+}
+
+// The backup tab lives in the private admin spreadsheet and is never shared with the team.
+function getBackupSheet_() {
+  const admin = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = admin.getSheetByName(SHEET_BACKUP);
   if (!sheet) {
-    sheet = spreadsheet.insertSheet(SHEET_REGISTRATIONS);
-    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
-    sheet.setFrozenRows(1);
+    const legacy = LEGACY_TABS.map(function (name) { return admin.getSheetByName(name); }).filter(Boolean)[0];
+    sheet = legacy ? legacy.setName(SHEET_BACKUP) : admin.insertSheet(SHEET_BACKUP);
   }
+  ensureHeaders_(sheet);
   return sheet;
 }
 
-function readSettings_() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_SETTINGS);
-  const settings = {};
-  if (sheet) {
-    sheet.getDataRange().getValues().forEach(function (row) {
-      settings[String(row[0]).trim()] = row[1];
-    });
+function appendToTeamSheet_(row) {
+  const teamId = PropertiesService.getScriptProperties().getProperty(TEAM_SHEET_PROPERTY);
+  if (!teamId) return;
+  try {
+    getOrCreateTab_(SpreadsheetApp.openById(teamId), SHEET_TEAM).appendRow(row);
+  } catch (error) {
+    console.error('Saved in the backup, but could not copy to the team sheet: ' + error);
   }
-  const link = String(settings.whatsapp_group_link || '').trim();
-  const open = settings.registration_open === undefined ? 'true' : String(settings.registration_open).trim().toLowerCase();
-  return {
-    open: ['false', 'no', '0'].indexOf(open) === -1,
-    whatsappUrl: WHATSAPP_GROUP_PATTERN.test(link) ? link : null,
-  };
+}
+
+function getOrCreateTab_(spreadsheet, name) {
+  const sheet = spreadsheet.getSheetByName(name) || spreadsheet.insertSheet(name);
+  ensureHeaders_(sheet);
+  return sheet;
+}
+
+function ensureHeaders_(sheet) {
+  if (sheet.getLastRow() > 0) return;
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
+  sheet.setFrozenRows(1);
+}
+
+function rowsOf_(sheet) {
+  const lastRow = sheet.getLastRow();
+  return lastRow < 2 ? [] : sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
+}
+
+// One person = same WhatsApp number + same name (family members may share a number).
+function rowKey_(row) {
+  return String(row[2]).replace(/^'/, '') + '|' + String(row[1]).replace(/^'/, '').trim().toLowerCase();
+}
+
+function copyMissingRows_(from, to) {
+  const existing = {};
+  rowsOf_(to).forEach(function (row) { existing[rowKey_(row)] = true; });
+  const missing = rowsOf_(from).filter(function (row) { return !existing[rowKey_(row)]; });
+  if (missing.length) {
+    to.getRange(to.getLastRow() + 1, 1, missing.length, HEADERS.length)
+      .setValues(missing.map(function (row) { return row.map(safeCell_); }));
+  }
+}
+
+// The team may edit only the follow-up columns; everything the website filled in stays as submitted.
+function protectWebsiteColumns_(sheet) {
+  const alreadyProtected = sheet.getProtections(SpreadsheetApp.ProtectionType.RANGE)
+    .some(function (protection) { return protection.getDescription() === PROTECTION_NOTE; });
+  if (alreadyProtected) return;
+  const lastDataColumn = String.fromCharCode(64 + HEADERS.length - 2);
+  const protection = sheet.getRange('A:' + lastDataColumn).protect().setDescription(PROTECTION_NOTE);
+  protection.removeEditors(protection.getEditors());
+  if (protection.canDomainEdit()) protection.setDomainEdit(false);
 }
 
 function validate_(params) {
@@ -198,12 +226,8 @@ function normalizePhone_(raw) {
 }
 
 function isDuplicate_(sheet, data) {
-  const lastRow = sheet.getLastRow();
-  if (lastRow < 2) return false;
-  const name = data.name.toLowerCase();
-  return sheet.getRange(2, 2, lastRow - 1, 2).getValues().some(function (row) {
-    return String(row[1]).replace(/^'/, '') === data.phone && String(row[0]).replace(/^'/, '').trim().toLowerCase() === name;
-  });
+  const key = data.phone + '|' + data.name.toLowerCase();
+  return rowsOf_(sheet).some(function (row) { return rowKey_(row) === key; });
 }
 
 function toRow_(data) {

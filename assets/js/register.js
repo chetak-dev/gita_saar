@@ -10,6 +10,9 @@
   const submitLabel = form.querySelector('[data-submit-label]');
   const success = document.querySelector('[data-success]');
   const successText = success.querySelector('[data-success-text]');
+  const receipt = success.querySelector('[data-success-receipt]');
+  const receiptNumber = success.querySelector('[data-success-number]');
+  const receiptEmail = success.querySelector('[data-success-email]');
   const joinLink = success.querySelector('[data-success-join]');
   const manualNote = success.querySelector('[data-success-manual]');
   const demoNote = success.querySelector('[data-success-demo]');
@@ -17,14 +20,19 @@
   const countdown = success.querySelector('[data-countdown]');
   const countdownNumber = success.querySelector('[data-countdown-number]');
 
-  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // Keep in sync with EMAIL_PATTERN in apps-script/Code.gs.
+  const EMAIL_PATTERN = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
   const PIN_PATTERN = /^[1-9]\d{5}$/;
   const WHATSAPP_GROUP_PATTERN = /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+(\?[\w=&-]*)?$/;
   const REDIRECT_SECONDS = 5;
   const REQUEST_TIMEOUT_MS = 20000;
-  const SHARED_FAMILY_FIELDS = ['phone', 'address', 'city', 'pin', 'heardFrom'];
+  const SHARED_FAMILY_FIELDS = ['address', 'city', 'pin', 'heardFrom'];
   const isLocalPreview = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+  const endpoint = String((window.GITA_SAAR_CONFIG || {}).registrationEndpoint || '').trim();
   let countdownTimer = null;
+
+  // Google Apps Script answers slowly after a pause, so wake it while the visitor fills in the form.
+  if (endpoint) fetch(endpoint).catch(() => {});
 
   // Keep in sync with normalizePhone_ in apps-script/Code.gs.
   const normalizePhone = (raw) => {
@@ -47,7 +55,7 @@
     ageGroup: () => (value('ageGroup') ? null : 'err.choose'),
     occupation: () => (value('occupation') ? null : 'err.choose'),
     phone: () => (normalizePhone(value('phone')) ? null : 'err.phone'),
-    email: () => (!value('email') || EMAIL_PATTERN.test(value('email')) ? null : 'err.email'),
+    email: () => (EMAIL_PATTERN.test(value('email')) ? null : 'err.email'),
     address: () => (value('address').length >= 3 ? null : 'err.required'),
     city: () => (value('city').length >= 2 ? null : 'err.required'),
     pin: () => (!value('pin') || PIN_PATTERN.test(value('pin')) ? null : 'err.pin'),
@@ -121,14 +129,11 @@
     city: value('city'),
     pin: value('pin'),
     heardFrom: value('heardFrom'),
-    // Registering means asking to join the WhatsApp group; the backend records this as consent.
-    consent: 'yes',
     lang: getLang(),
     website: form.elements.website.value,
   });
 
   const send = async (payload) => {
-    const endpoint = String((window.GITA_SAAR_CONFIG || {}).registrationEndpoint || '').trim();
     if (!endpoint) {
       // Without a connected Google Sheet, only local previews pretend to succeed.
       return isLocalPreview ? { ok: true, demo: true, whatsappUrl: null } : { ok: false, error: 'unavailable' };
@@ -180,6 +185,9 @@
     form.hidden = true;
     success.hidden = false;
     setText(successText, url ? 'ok.text' : 'ok.noLink');
+    receipt.hidden = !result.registrationNo;
+    receiptNumber.textContent = result.registrationNo || '';
+    receiptEmail.textContent = value('email');
     joinLink.hidden = !url;
     manualNote.hidden = !url;
     demoNote.hidden = !result.demo;
@@ -195,6 +203,12 @@
   const handleResult = (result) => {
     if (result && result.ok) {
       showSuccess(result);
+      return;
+    }
+    if (result && result.error === 'duplicate' && ['phone', 'email'].includes(result.field)) {
+      setError(result.field, result.field === 'phone' ? 'err.phoneTaken' : 'err.emailTaken');
+      showStatus('err.duplicate');
+      form.querySelector(`[name="${result.field}"]`).focus();
       return;
     }
     if (result && result.error === 'validation' && Array.isArray(result.fields)) {

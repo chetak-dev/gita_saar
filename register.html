@@ -62,7 +62,6 @@
     <section class="reg-hero" aria-labelledby="reg-title">
       <div class="container reg-hero-inner">
         <h1 class="reg-title" id="reg-title" data-i18n="reg.title">Register for Gita Saar</h1>
-        <p class="reg-subtitle" data-i18n="reg.subtitle">Free · 18 days · Online · in Odia</p>
       </div>
     </section>
 
@@ -123,8 +122,8 @@
               </div>
 
               <div class="field field--full">
-                <label for="f-email"><span data-i18n="reg.email">Email</span> <span class="optional" data-i18n="reg.optional">(optional)</span></label>
-                <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="e-email" placeholder="name@example.com">
+                <label for="f-email"><span data-i18n="reg.email">Email</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required aria-describedby="e-email" placeholder="name@example.com">
                 <p class="field-error" id="e-email" hidden></p>
               </div>
 
@@ -177,6 +176,10 @@
             <svg class="success-icon" aria-hidden="true" focusable="false"><use href="#icon-lotus"/></svg>
             <h2 data-i18n="ok.title">Hare Krishna! You are registered.</h2>
             <p data-success-text data-i18n="ok.text">Thank you for joining Gita Saar.</p>
+            <p class="success-receipt" data-success-receipt hidden>
+              <span><span data-i18n="ok.number">Registration no.</span> <strong data-success-number></strong></span>
+              <span><span data-i18n="ok.emailSent">Your confirmation email will arrive in a few minutes at:</span> <strong data-success-email></strong></span>
+            </p>
             <div class="countdown" data-countdown hidden>
               <div class="countdown-ring">
                 <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="countdown-track" cx="60" cy="60" r="52"/><circle class="countdown-progress" cx="60" cy="60" r="52"/></svg>

@@ -1100,12 +1100,6 @@ svg {
   text-wrap: balance;
 }
 
-.reg-subtitle {
-  margin: 0.6rem 0 0;
-  color: var(--muted-on-dark);
-  font-size: 1.05rem;
-}
-
 .reg-body {
   position: relative;
   z-index: 2;
@@ -1343,6 +1337,15 @@ svg {
   max-width: 34rem;
   margin: 0.6rem auto 0;
   color: var(--ink-muted);
+}
+
+.success-receipt > span {
+  display: block;
+}
+
+.success-receipt strong {
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .countdown {

@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Mukta:wght@400;500;600;700&amp;family=Noto+Sans+Oriya:wght@400;500;600;700&amp;family=Noto+Serif+Oriya:wght@500;600;700&amp;family=Tiro+Devanagari+Hindi&amp;family=Tiro+Devanagari+Sanskrit&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
 </head>
 <body>
   <svg class="svg-defs" aria-hidden="true" focusable="false">
@@ -212,17 +212,45 @@
     <div class="sheet">
       <section class="section about" id="about" aria-labelledby="about-title">
         <div class="container about-grid">
-          <div class="about-heading">
+          <div class="about-text">
             <p class="section-label" data-i18n="about.label">About the course</p>
             <h2 class="section-title" id="about-title" data-i18n="about.title">Ancient wisdom for modern life</h2>
-          </div>
-          <div class="about-body">
-            <p class="about-copy" data-i18n="about.p1">The Bhagavad Gita is the guidance Lord Krishna gave Arjuna on the battlefield of Kurukshetra, when Arjuna was confused and overwhelmed. Its 700 verses answer the questions we all face: Who am I? What should I do? How can I be truly happy?</p>
+            <p class="about-copy about-lead" data-i18n="about.p1">The Bhagavad Gita is the guidance Lord Krishna gave Arjuna on the battlefield of Kurukshetra, when Arjuna was confused and overwhelmed. Its 700 verses answer the questions we all face: Who am I? What should I do? How can I be truly happy?</p>
             <p class="about-copy" data-i18n="about.p2">In Gita Saar we explore one chapter a day for 18 days, explained simply in Odia, with practical lessons you can use the same day. Join online from home. It is completely free.</p>
-            <ul class="stats">
-              <li class="stat"><span class="stat-value">18</span><span class="stat-label" data-i18n="about.stat.chapters">chapters</span></li>
-              <li class="stat"><span class="stat-value">18</span><span class="stat-label" data-i18n="about.stat.days">days</span></li>
-              <li class="stat"><span class="stat-value" data-i18n="about.stat.free">Free</span><span class="stat-label" data-i18n="about.stat.freeLabel">for everyone</span></li>
+          </div>
+          <div class="about-visual">
+            <div class="chakra">
+              <!-- One segment per chapter; they light up in turn when the section scrolls into view. -->
+              <svg class="chakra-ring" viewBox="-120 -120 240 240" aria-hidden="true" focusable="false">
+                <defs><path id="chakra-seg" d="M0-100A100 100 0 0 1 22.5-97.44"/></defs>
+                <circle class="chakra-inner" r="82"/>
+                <use href="#chakra-seg" style="--i:0"/>
+                <use href="#chakra-seg" style="--i:1" transform="rotate(20)"/>
+                <use href="#chakra-seg" style="--i:2" transform="rotate(40)"/>
+                <use href="#chakra-seg" style="--i:3" transform="rotate(60)"/>
+                <use href="#chakra-seg" style="--i:4" transform="rotate(80)"/>
+                <use href="#chakra-seg" style="--i:5" transform="rotate(100)"/>
+                <use href="#chakra-seg" style="--i:6" transform="rotate(120)"/>
+                <use href="#chakra-seg" style="--i:7" transform="rotate(140)"/>
+                <use href="#chakra-seg" style="--i:8" transform="rotate(160)"/>
+                <use href="#chakra-seg" style="--i:9" transform="rotate(180)"/>
+                <use href="#chakra-seg" style="--i:10" transform="rotate(200)"/>
+                <use href="#chakra-seg" style="--i:11" transform="rotate(220)"/>
+                <use href="#chakra-seg" style="--i:12" transform="rotate(240)"/>
+                <use href="#chakra-seg" style="--i:13" transform="rotate(260)"/>
+                <use href="#chakra-seg" style="--i:14" transform="rotate(280)"/>
+                <use href="#chakra-seg" style="--i:15" transform="rotate(300)"/>
+                <use href="#chakra-seg" style="--i:16" transform="rotate(320)"/>
+                <use href="#chakra-seg" style="--i:17" transform="rotate(340)"/>
+              </svg>
+              <div class="chakra-center">
+                <span class="chakra-value">18</span>
+                <span class="chakra-label" data-i18n="about.stat.chapters">chapters</span>
+              </div>
+            </div>
+            <ul class="about-facts">
+              <li><span class="about-fact-value">18</span><span class="about-fact-label" data-i18n="about.stat.days">days</span></li>
+              <li><span class="about-fact-value" data-i18n="about.stat.free">Free</span><span class="about-fact-label" data-i18n="about.stat.freeLabel">for everyone</span></li>
             </ul>
           </div>
         </div>
@@ -368,6 +396,6 @@
   </footer>
 
   <script src="assets/js/i18n.js?v=2"></script>
-  <script src="assets/js/main.js?v=2"></script>
+  <script src="assets/js/main.js?v=3"></script>
 </body>
 </html>

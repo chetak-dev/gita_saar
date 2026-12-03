@@ -56,4 +56,21 @@
   const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
+
+  const revealItems = document.querySelectorAll(
+    '.about-text, .about-visual, .sheet .section-head, .benefit-card, .org-card, .faq-head, .faq-item',
+  );
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealItems.forEach((el) => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  }
 })();

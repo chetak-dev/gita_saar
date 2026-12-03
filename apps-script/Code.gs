@@ -26,11 +26,10 @@ const RECEIPTS_PER_RUN = 20;
 const PROTECTION_NOTE = 'Filled in by the website';
 
 const HEADERS = [
-  'Registration no.', 'Timestamp', 'Full name', 'WhatsApp', 'WhatsApp chat link', 'Email', 'Gender', 'Age group',
-  'Occupation', 'Address', 'Heard about us', 'Page language',
-  'Follow-up status', 'Follow-up notes',
+  'Registration no.', 'Timestamp', 'Full name', 'WhatsApp', 'Email', 'Gender', 'Age group',
+  'Occupation', 'Address', 'Heard about us',
 ];
-const COL = { number: 0, name: 2, phone: 3, email: 5, lang: 11 };
+const COL = { number: 0, name: 2, phone: 3, email: 4 };
 
 const OPTIONS = {
   gender: { male: 'Male', female: 'Female' },
@@ -45,7 +44,6 @@ const OPTIONS = {
     whatsapp: 'WhatsApp', friend: 'Friend or family', temple: 'ISKCON temple or devotee',
     social: 'Facebook / Instagram', youtube: 'YouTube', poster: 'Poster or banner', other: 'Other',
   },
-  lang: { en: 'English', hi: 'Hindi', or: 'Odia' },
 };
 
 const WHATSAPP_GROUP_PATTERN = /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+(\?[\w=&-]*)?$/;
@@ -53,51 +51,19 @@ const WHATSAPP_GROUP_PATTERN = /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+(\?[
 const EMAIL_PATTERN = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
 
 const RECEIPT_TEXT = {
-  en: {
-    subject: 'Your Gita Saar registration is confirmed',
-    greeting: 'Hare Krishna, {name}!',
-    intro: 'Your registration for Gita Saar is confirmed. Please keep this email as your receipt.',
-    number: 'Registration no.',
-    whatsapp: 'WhatsApp number',
-    course: 'Course',
-    courseValue: 'Bhagavad Gita, 18 chapters in 18 days · Online · in Odia',
-    starts: 'Starts',
-    startsValue: '18 January 2027',
-    next: 'The class link and daily timing will be shared in the WhatsApp group.',
-    join: 'Join the WhatsApp group',
-    contact: 'Questions? Call or WhatsApp:',
-    signature: 'ISKCON Brahmapur',
-  },
-  hi: {
-    subject: 'गीता सार में आपका पंजीकरण पक्का हो गया',
-    greeting: 'हरे कृष्ण, {name}!',
-    intro: 'गीता सार के लिए आपका पंजीकरण पक्का हो गया है। कृपया इस ईमेल को अपनी रसीद के रूप में रखें।',
-    number: 'पंजीकरण संख्या',
-    whatsapp: 'व्हाट्सऐप नंबर',
-    course: 'पाठ्यक्रम',
-    courseValue: 'श्रीमद्भगवद्गीता, 18 दिनों में 18 अध्याय · ऑनलाइन · ओड़िया में',
-    starts: 'शुरुआत',
-    startsValue: '18 जनवरी 2027',
-    next: 'कक्षा का लिंक और रोज़ का समय व्हाट्सऐप समूह में बताया जाएगा।',
-    join: 'व्हाट्सऐप समूह से जुड़ें',
-    contact: 'कोई प्रश्न? कॉल या व्हाट्सऐप करें:',
-    signature: 'इस्कॉन ब्रह्मपुर',
-  },
-  or: {
-    subject: 'ଗୀତା ସାରରେ ଆପଣଙ୍କ ପଞ୍ଜୀକରଣ ନିଶ୍ଚିତ ହେଲା',
-    greeting: 'ହରେ କୃଷ୍ଣ, {name}!',
-    intro: 'ଗୀତା ସାର ପାଇଁ ଆପଣଙ୍କ ପଞ୍ଜୀକରଣ ନିଶ୍ଚିତ ହୋଇଛି। ଦୟାକରି ଏହି ଇମେଲକୁ ଆପଣଙ୍କ ରସିଦ ଭାବେ ରଖନ୍ତୁ।',
-    number: 'ପଞ୍ଜୀକରଣ ସଂଖ୍ୟା',
-    whatsapp: 'ହ୍ୱାଟସଆପ ନମ୍ବର',
-    course: 'ପାଠ୍ୟକ୍ରମ',
-    courseValue: 'ଶ୍ରୀମଦ୍ଭଗବଦ୍ଗୀତା, 18 ଦିନରେ 18 ଅଧ୍ୟାୟ · ଅନଲାଇନ · ଓଡ଼ିଆରେ',
-    starts: 'ଆରମ୍ଭ',
-    startsValue: '18 ଜାନୁଆରୀ 2027',
-    next: 'କ୍ଲାସ ଲିଙ୍କ ଓ ଦୈନିକ ସମୟ ହ୍ୱାଟସଆପ ଗ୍ରୁପରେ ଜଣାଇ ଦିଆଯିବ।',
-    join: 'ହ୍ୱାଟସଆପ ଗ୍ରୁପରେ ଯୋଗ ଦିଅନ୍ତୁ',
-    contact: 'କିଛି ପ୍ରଶ୍ନ? କଲ୍ କିମ୍ବା ହ୍ୱାଟସଆପ କରନ୍ତୁ:',
-    signature: 'ଇସ୍କନ୍ ବ୍ରହ୍ମପୁର',
-  },
+  subject: 'Your Gita Saar registration is confirmed',
+  greeting: 'Hare Krishna, {name}!',
+  intro: 'Your registration for Gita Saar is confirmed. Please keep this email as your receipt.',
+  number: 'Registration no.',
+  whatsapp: 'WhatsApp number',
+  course: 'Course',
+  courseValue: 'Bhagavad Gita, 18 chapters in 18 days · Online · in Odia',
+  starts: 'Starts',
+  startsValue: '18 January 2027',
+  next: 'The class link and daily timing will be shared in the WhatsApp group.',
+  join: 'Join the WhatsApp group',
+  contact: 'Questions? Call or WhatsApp:',
+  signature: 'ISKCON Brahmapur',
 };
 
 function doPost(e) {
@@ -226,8 +192,7 @@ function sendReceipts_(backup) {
 }
 
 function receiptEmail_(row) {
-  const lang = Object.keys(OPTIONS.lang).filter(function (code) { return OPTIONS.lang[code] === row[COL.lang]; })[0] || 'en';
-  const text = RECEIPT_TEXT[lang];
+  const text = RECEIPT_TEXT;
   const number = plain_(row[COL.number]);
   const greeting = text.greeting.replace('{name}', plain_(row[COL.name]));
   const details = [
@@ -333,9 +298,9 @@ function copyMissingRows_(from, to) {
   }
 }
 
-// The team may edit only the follow-up columns; everything the website filled in stays as submitted.
+// Every column is filled in by the website, so the team can read but not change them.
 function protectWebsiteColumns_(sheet) {
-  const lastDataColumn = String.fromCharCode(64 + HEADERS.length - 2);
+  const lastDataColumn = String.fromCharCode(64 + HEADERS.length);
   const range = sheet.getRange('A:' + lastDataColumn);
   const existing = sheet.getProtections(SpreadsheetApp.ProtectionType.RANGE)
     .filter(function (protection) { return protection.getDescription() === PROTECTION_NOTE; })[0];
@@ -361,7 +326,6 @@ function validate_(params) {
     email: text('email').toLowerCase(),
     address: text('address'),
     heardFrom: text('heardFrom'),
-    lang: hasOption_('lang', text('lang')) ? text('lang') : 'en',
   };
 
   const errors = [];
@@ -410,16 +374,12 @@ function toRow_(number, data) {
     new Date(),
     data.name,
     data.phone,
-    'https://wa.me/' + data.phone.slice(1),
     data.email,
     OPTIONS.gender[data.gender],
     OPTIONS.ageGroup[data.ageGroup],
     OPTIONS.occupation[data.occupation],
     data.address,
     OPTIONS.heardFrom[data.heardFrom],
-    OPTIONS.lang[data.lang],
-    '',
-    '',
   ];
   return row.map(safeCell_);
 }

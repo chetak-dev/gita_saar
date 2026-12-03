@@ -4,7 +4,7 @@
   const form = document.querySelector('[data-register-form]');
   if (!form) return;
 
-  const { t, getLang } = window.GitaSaar;
+  const { t } = window.GitaSaar;
   const status = document.querySelector('[data-form-status]');
   const submitButton = form.querySelector('button[type="submit"]');
   const submitLabel = form.querySelector('[data-submit-label]');
@@ -123,7 +123,6 @@
     email: value('email'),
     address: value('address'),
     heardFrom: value('heardFrom'),
-    lang: getLang(),
     website: form.elements.website.value,
   });
 
